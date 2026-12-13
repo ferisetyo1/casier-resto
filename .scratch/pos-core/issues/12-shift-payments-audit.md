@@ -7,7 +7,7 @@ audit log, and the daily report includes them.
 
 **Blocked by:** 06, 09
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/pos` shows the open shift with its opening cash, or a form to open one; a second shift cannot be opened by the same staff
 - [ ] Payment accepts a partial amount; the order shows remaining and stays open until the last payment

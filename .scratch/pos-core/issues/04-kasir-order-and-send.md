@@ -7,7 +7,7 @@ is available.
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/pos` shows active orders grouped by status with a count badge, and an empty state when none
 - [ ] New order offers tables from the database plus a takeaway option

@@ -7,7 +7,7 @@ immediately.
 
 **Blocked by:** 06, 07
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/admin/report` shows today's paid order count, revenue by CASH and QRIS, void count with reasons, and the top five items by quantity
 - [ ] An order voided or paid today moves the numbers accordingly, and the report's revenue equals the sum of paid orders

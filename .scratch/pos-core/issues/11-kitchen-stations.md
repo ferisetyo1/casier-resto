@@ -6,7 +6,7 @@ reads drink tickets.
 
 **Blocked by:** 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] The owner assigns a station per category; drinks default to Bar, food to Dapur
 - [ ] New order items store the station of their category at creation, and changing a category's station later does not rewrite history

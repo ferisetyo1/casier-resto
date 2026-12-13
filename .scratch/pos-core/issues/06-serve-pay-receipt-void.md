@@ -6,7 +6,7 @@ An unpaid mistake can be voided with a reason.
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] A ready order shows "Antar" and moves to `served` on tap
 - [ ] `/pos/order/[id]/pay` offers cash and QRIS; cash requires tendered ≥ total and shows the change live

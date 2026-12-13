@@ -1,0 +1,39 @@
+# Changelog
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
+
+## [1.0.0] — 2026-12-14
+
+Rilis pertama: POS restoran lengkap untuk satu outlet, dipakai dari browser di kasir, dapur, dan ponsel tamu.
+
+### Ditambahkan
+
+- **Kasir**: pesanan dine-in / takeaway / delivery, pilih meja, cari menu, opsi menu (satu opsi per baris), catatan per item, kirim ke dapur, tambah item ke pesanan yang sedang dimasak.
+- **Pembayaran**: tunai/QRIS, penuh atau sebagian, kembalian otomatis, tombol nominal cepat, struk 80mm.
+- **Diskon**: persen atau rupiah dengan alasan wajib; di atas 30% hanya Pemilik yang bisa menyimpan.
+- **Meja**: peta meja berisi pesanan aktif, buka meja, pindah meja, gabung pesanan, void beralasan.
+- **Dapur**: antrean per stasiun (Dapur/Bar), tandai item siap, tiket dapur 80mm, refresh otomatis 4 detik.
+- **Tamu lewat QR meja**: menu per kategori, keranjang dengan catatan per item, kirim langsung ke dapur, layar status yang memperbarui diri, panggil pelayan / minta bill.
+- **Shift**: buka dengan modal awal, tutup dengan uang fisik dihitung, selisih dan rekap per shift.
+- **Konsol pemilik**: menu & harga (kategori, item, opsi, stasiun, tandai habis), meja & QR (unduh QR), staf & PIN, pengaturan service/PPN, laporan harian, audit log.
+- **Keamanan**: login PIN staf (scrypt) + JWT HS256 HttpOnly 12 jam, peran OWNER/CASHIER/KITCHEN dicek di setiap halaman dan server action, token QR dibatasi ke mejanya.
+- **Operasional**: nomor pesanan harian atomik (`A1-001`), semua waktu ditampilkan dalam `Asia/Jakarta`, peringatan data usang bila polling gagal.
+
+### Diperbaiki sebelum rilis
+
+- Pembayaran tidak bisa disimpan karena batas langkah input nominal (ditemukan saat uji produksi).
+- Rekonsiliasi kas shift menghitung kembalian dua kali sehingga uang fisik selalu dilaporkan lebih kecil.
+- Pesanan tamu dari QR tertahan sebagai draft dan tidak pernah sampai ke dapur.
+- Pesanan yang sudah disajikan tetapi belum dibayar hilang dari papan kasir.
+- Pesanan berselisih nol setelah diskon 100% tidak bisa ditutup.
+- Retry nomor pesanan berjalan di dalam transaksi yang sudah gagal, sehingga kode ganda tidak benar-benar diulang.
+- Dua kasir bisa membayar pesanan yang sama secara bersamaan; baris pesanan kini dikunci saat pembayaran.
+- Halaman **Staf & PIN** gagal dimuat (fungsi label peran dipanggil dari modul client).
+- Tombol "Tambah item" disembunyikan untuk pesanan yang sedang dimasak, padahal spesifikasi mengizinkannya.
+- Keranjang tamu tidak menampilkan service charge, sehingga total tamu berbeda dari kasir.
+
+### Catatan
+
+- Belum ada refund setelah lunas; koreksi dilakukan dengan void sebelum pembayaran.
+- Cetak memakai dialog print browser ke printer 80mm (driver OS).
+- Satu outlet per instalasi; multi-cabang belum didukung.

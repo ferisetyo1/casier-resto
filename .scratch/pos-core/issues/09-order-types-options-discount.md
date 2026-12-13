@@ -6,7 +6,7 @@ the menu, and apply a reasoned discount. Guests get the same options and search.
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] New orders choose Dine-in (with table), Takeaway, or Delivery; delivery requires name and phone and shows the address on the receipt
 - [ ] Service charge is zero for Takeaway and Delivery, 5% for Dine-in, and the order snapshots the percentage used

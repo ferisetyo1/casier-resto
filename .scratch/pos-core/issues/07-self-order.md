@@ -7,7 +7,7 @@ cashier board as a self-order.
 
 **Blocked by:** 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/[qrToken]` renders the restaurant name, the table code, available items by category, and prices; no login
 - [ ] An unknown or regenerated token shows a clear "QR tidak berlaku" screen

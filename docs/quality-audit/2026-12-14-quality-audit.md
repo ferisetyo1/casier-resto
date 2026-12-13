@@ -106,3 +106,23 @@ Behind those, the Mediums are quality debt rather than unsound design: split-pay
 **Recommended next action:** fix QA-01 (zero-total settle + discount floor) and QA-02 (visible disconnect + backoff) in one change on top of `764d984`, re-run V1â€“V5, then open remediation tickets for QA-03â€¦QA-11 (QA-21 is already committed).
 
 *Read-only compliance:* no application source, schema, test, or config file was modified. The only write is this file. `npm run db:check` created and deleted its own test orders on the dev database, as designed.
+
+---
+
+## 5. Remediation (applied after this report)
+
+Owner decision: both High findings were fixed before release rather than deferred, because both sit in the money path.
+
+| Finding | Status | Change | Evidence |
+| -- | -- | -- | -- |
+| QA-01 zero-total order can never close | **Fixed** | `src/lib/orders.ts` `takePayment`: when `due <= 0` and `total === 0` the order closes as `PAID` with `paidAmount 0`, no payment row, audit action `order.comp`; amount `0` is rejected for any non-zero bill. `src/components/pay-form.tsx` renders a "Tutup pesanan" form (hidden `amount=0`) when nothing is left to collect | `npm run db:check` asserts a 100 % comp order reaches `PAID`, `paidAmount 0`, zero payment rows; production smoke: A1-028 discounted 100 % ? "Tutup pesanan" ? Lunas |
+| QA-02 poll failure is silent | **Fixed** | `src/components/auto-refresh.tsx` probes `GET /api/ping` each cycle, shows a `role="alert"` banner ("Koneksi terputus — tampilan mungkin sudah usang…") on failure and backs off 5s ? 10s ? 20s ? 30s; `src/app/api/ping/route.ts` returns `204 no-store` | Production: `/api/ping` ? 204; with `fetch` forced to reject the banner appeared within one interval and cleared after restore |
+| POS-09 `voidedAt` + refund policy | **Closed** | `voidedAt DateTime?` added and written in `voidOrder`; policy "no refunds in v1, void is pre-payment only" now documented in `README.md` and `docs/release-notes/v1.0.0.md` | Schema pushed, `npm run db:check` void path passes |
+| QA-11 artifacts stale | **Partially fixed** | All 12 tickets moved to `Status: done`; `README.md` rewritten to describe what shipped; `CHANGELOG.md` + `docs/release-notes/v1.0.0.md` added | Repository files |
+
+Two further defects were found and fixed during the production smoke test, both invisible to static review:
+
+- **Counted cash was locked to 1 000 steps** (`src/components/shift-card.tsx`), the same `step` class of bug as the payment input, so a real drawer count could not be entered. Both shift inputs now use `step={1}`.
+- **`/admin/staff` returned 500**: `roleLabel` lived in a `"use client"` module and was called from a server component. Moved to `src/lib/roles.ts`.
+
+Outstanding after remediation: QA-03…QA-10 (Medium) are unchanged and remain open as backlog. Smoke-test orders, payments, shifts and audit rows were deleted before release, leaving staff, tables, menu and settings intact.

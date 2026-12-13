@@ -6,7 +6,7 @@ links, and the name/address/service/PPN settings that drive every total.
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/admin/menu` lists categories with items, creates and edits both, and saves a price change that appears on `/pos` immediately
 - [ ] Marking an item unavailable hides it from new orders and from the guest menu, without touching existing orders

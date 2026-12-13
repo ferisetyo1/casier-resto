@@ -628,7 +628,12 @@ export async function voidOrder(orderId: string, reason: string, staffId?: strin
 
   const result = await prisma.order.updateMany({
     where: { id: orderId, status: { in: ["OPEN", "QUEUED", "PREPARING", "READY", "SERVED"] } },
-    data: { status: "VOID", voidReason: clean.slice(0, MAX_NOTE), voidByStaffId: staffId ?? null },
+    data: {
+      status: "VOID",
+      voidReason: clean.slice(0, MAX_NOTE),
+      voidByStaffId: staffId ?? null,
+      voidedAt: new Date(),
+    },
   });
   if (result.count === 0) throw new DomainError("Pesanan sudah lunas atau void", 409);
   await logAudit({ staffId, action: "order.void", entity: "Order", entityId: orderId, detail: clean });

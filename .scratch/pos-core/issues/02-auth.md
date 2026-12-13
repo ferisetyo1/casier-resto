@@ -6,7 +6,7 @@ account cannot log in; logging out returns to the login page.
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Owner, Kasir, and Dapur seed accounts log in with their PIN and reach `/pos`, `/kitchen`, `/admin` respectively
 - [ ] PIN is stored hashed with a per-user salt; plaintext never appears in the database or logs

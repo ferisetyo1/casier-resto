@@ -6,7 +6,7 @@ page that proves the app can read and write. Everything later builds on this.
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Prisma schema matches the architecture doc (7 models, 5 enums) and applies cleanly with `prisma db push`
 - [ ] `src/lib/db.ts` exports one client singleton that survives dev hot reload

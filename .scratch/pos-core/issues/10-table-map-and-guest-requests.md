@@ -6,7 +6,7 @@ raised from the guest page.
 
 **Blocked by:** 07
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/pos/tables` shows every table with its state (kosong, order terbuka, siap antar, menunggu bayar) and how long it has been seated
 - [ ] A table card opens its active order, or starts one for that table

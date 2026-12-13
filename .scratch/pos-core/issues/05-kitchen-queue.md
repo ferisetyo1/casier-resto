@@ -6,7 +6,7 @@ the cashier knows to serve it. New orders appear without a reload.
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/kitchen` shows queued and preparing orders sorted oldest first, with table, code, item count, and elapsed minutes
 - [ ] Ticking an item marks it ready and sets the order to `preparing` on the first tick
