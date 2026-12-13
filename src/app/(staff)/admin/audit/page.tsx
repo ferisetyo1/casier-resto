@@ -2,6 +2,7 @@ import { requireStaff } from "@/lib/session";
 import { recentAudit } from "@/lib/audit";
 import { prisma } from "@/lib/db";
 import { Card } from "@/components/ui";
+import { formatDateTime } from "@/lib/format";
 
 export const instant = false;
 
@@ -32,7 +33,6 @@ export default async function AdminAuditPage() {
   const rows = await recentAudit(100);
   const staff = await prisma.staff.findMany({ select: { id: true, name: true } });
   const names = new Map(staff.map((person) => [person.id, person.name]));
-  const time = new Intl.DateTimeFormat("id-ID", { dateStyle: "short", timeStyle: "short" });
 
   return (
     <div className="space-y-5">
@@ -63,7 +63,7 @@ export default async function AdminAuditPage() {
                 rows.map((row) => (
                   <tr key={row.id}>
                     <td className="whitespace-nowrap px-4 py-2 text-xs text-muted">
-                      {time.format(row.createdAt)}
+                      {formatDateTime(row.createdAt)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-2">
                       {row.staffId ? (names.get(row.staffId) ?? "—") : "sistem"}

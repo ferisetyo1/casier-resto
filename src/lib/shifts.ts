@@ -30,16 +30,9 @@ export async function openShift(staffId: string, openingCash: number) {
   return shift;
 }
 
-export function expectedCash(
-  openingCash: number,
-  payments: readonly { method: string; amount: number; change: number }[],
-): number {
-  return payments.reduce(
-    (sum, payment) =>
-      payment.method === "CASH" ? sum + payment.amount - (payment.change ?? 0) : sum,
-    openingCash,
-  );
-}
+/** Cash the drawer should hold: every cash payment keeps its net amount. */
+import { cashIn, expectedCash } from "@/lib/pricing";
+export { cashIn, expectedCash };
 
 export async function closeShift(staffId: string, countedCash: number) {
   const shift = await prisma.shift.findFirst({

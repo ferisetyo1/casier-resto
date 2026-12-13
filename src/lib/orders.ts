@@ -19,7 +19,7 @@ import {
   tablePrefix,
   jakartaDayKey,
   jakartaDayRange,
-  withSequenceRetry,
+  isUniqueViolation,
 } from "@/lib/order-code";
 import { getSettings } from "@/lib/settings";
 import { logAudit } from "@/lib/audit";
@@ -114,7 +114,8 @@ export async function getOrder(id: string) {
 export async function getBoard() {
   const [orders, requests] = await Promise.all([
     prisma.order.findMany({
-      where: { status: { in: ["OPEN", "QUEUED", "PREPARING", "READY"] } },
+      // SERVED stays on the board: an unpaid served order still has to be paid.
+      where: { status: { in: ["OPEN", "QUEUED", "PREPARING", "READY", "SERVED"] } },
       select: orderSelect,
       orderBy: { createdAt: "asc" },
       take: 60,
@@ -124,7 +125,7 @@ export async function getBoard() {
   return {
     open: orders.filter((o) => o.status === "OPEN"),
     active: orders.filter((o) => o.status === "QUEUED" || o.status === "PREPARING"),
-    ready: orders.filter((o) => o.status === "READY"),
+    ready: orders.filter((o) => o.status === "READY" || o.status === "SERVED"),
     requests,
   };
 }
@@ -203,9 +204,24 @@ async function resolveItems(items: readonly NewOrderItem[]) {
   });
 }
 
-async function dailySequence(dayKey: string): Promise<number> {
-  const count = await prisma.order.count({ where: { dayKey } });
-  return count + 1;
+async function nextSequence(dayKey: string): Promise<number> {
+  // The counter increments atomically; on the very first order of a day we seed it
+  // from the existing rows so a fresh deploy keeps numbering where the day left off.
+  const base = await prisma.order.count({ where: { dayKey } });
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const counter = await prisma.orderCounter.upsert({
+        where: { dayKey },
+        create: { dayKey, value: base + 1 },
+        update: { value: { increment: 1 } },
+        select: { value: true },
+      });
+      return counter.value;
+    } catch (error) {
+      if (!isUniqueViolation(error)) throw error;
+    }
+  }
+  throw new DomainError("Gagal membuat nomor pesanan", 500);
 }
 
 export async function createOrder(input: {
@@ -251,12 +267,12 @@ export async function createOrder(input: {
 
   const dayKey = jakartaDayKey(new Date());
   const prefix = tablePrefix(table?.code ?? "TA");
-  const startSequence = await dailySequence(dayKey);
 
-  try {
-    return await prisma.$transaction(async (tx) => {
-      const order = await withSequenceRetry(startSequence, (sequence) =>
-        tx.order.create({
+  for (let attempt = 0; ; attempt++) {
+    const sequence = await nextSequence(dayKey);
+    try {
+      return await prisma.$transaction(async (tx) => {
+        const order = await tx.order.create({
           data: {
             dayKey,
             code: formatOrderCode(prefix, sequence),
@@ -280,29 +296,33 @@ export async function createOrder(input: {
             items: { create: lines },
           },
           select: orderSelect,
-        }),
-      );
-      await logAudit(
-        {
-          staffId: input.createdByStaffId,
-          action: "order.create",
-          entity: "Order",
-          entityId: order.id,
-          detail: `${order.code} ${type} total ${totals.total}`,
-        },
-        tx,
-      );
-      return order;
-    });
-  } catch (error) {
-    if (tableId && clientRef) {
-      const existing = await prisma.order.findFirst({
-        where: { tableId, clientRef },
-        select: orderSelect,
+        });
+        await logAudit(
+          {
+            staffId: input.createdByStaffId,
+            action: "order.create",
+            entity: "Order",
+            entityId: order.id,
+            detail: `${order.code} ${type} total ${totals.total}`,
+          },
+          tx,
+        );
+        return order;
       });
-      if (existing) return existing;
+    } catch (error) {
+      if (isUniqueViolation(error)) {
+        // Either the same guest tapped twice, or another till took this code.
+        if (tableId && clientRef) {
+          const existing = await prisma.order.findFirst({
+            where: { tableId, clientRef },
+            select: orderSelect,
+          });
+          if (existing) return existing;
+        }
+        if (attempt < 4) continue;
+      }
+      throw error;
     }
-    throw error;
   }
 }
 
@@ -341,12 +361,15 @@ function moneyColumns(totals: Totals) {
   };
 }
 
+/** A second round is allowed while the kitchen still owns the order. */
+const ADDABLE_STATUSES: readonly OrderStatus[] = ["OPEN", "QUEUED", "PREPARING"];
+
 export async function addItems(orderId: string, items: readonly NewOrderItem[]) {
   const lines = await resolveItems(items);
   const order = await prisma.order.findUnique({ where: { id: orderId }, select: { status: true } });
   if (!order) throw new DomainError("Pesanan tidak ditemukan", 404);
-  if (!isEditable(order.status)) {
-    throw new DomainError("Pesanan sudah dikirim. Buat pesanan baru untuk tambahan.");
+  if (!ADDABLE_STATUSES.includes(order.status as OrderStatus)) {
+    throw new DomainError("Pesanan sudah siap atau lunas. Buat pesanan baru untuk tambahan.");
   }
   await prisma.orderItem.createMany({ data: lines.map((line) => ({ ...line, orderId })) });
   return recalcOrder(orderId);
@@ -485,44 +508,50 @@ export async function takePayment(input: {
   staffId: string;
   shiftId?: string | null;
 }) {
-  const order = await prisma.order.findUnique({
-    where: { id: input.orderId },
-    select: {
-      status: true,
-      total: true,
-      servicePercent: true,
-      taxPercent: true,
-      discountType: true,
-      discountValue: true,
-      items: { select: { priceSnapshot: true, qty: true } },
-      payments: { select: { amount: true } },
-    },
-  });
-  if (!order) throw new DomainError("Pesanan tidak ditemukan", 404);
-  if (!isPayable(order.status as OrderStatus)) {
-    throw new DomainError("Pesanan belum siap dibayar atau sudah lunas", 409);
-  }
-  assertTransition(order.status as OrderStatus, "PAID");
-
-  const totals = computeTotals(
-    order.items.map((item) => ({ price: item.priceSnapshot, qty: item.qty })),
-    order,
-  );
-  const paid = order.payments.reduce((sum, payment) => sum + payment.amount, 0);
-  const due = remaining(totals.total, paid);
-  if (due <= 0) throw new DomainError("Pesanan sudah lunas", 409);
-
   const tendered = Math.trunc(Number(input.amount));
   if (!Number.isFinite(tendered) || tendered <= 0) throw new DomainError("Nominal pembayaran tidak valid");
-  if (input.method === "QRIS" && tendered > due) {
-    throw new DomainError("Nominal QRIS melebihi sisa tagihan");
-  }
-
-  const applied = Math.min(due, tendered);
-  const change = computeChange(due, tendered);
-  const settles = applied >= due;
 
   return prisma.$transaction(async (tx) => {
+    // Lock the row so two tills cannot settle (or overpay) the same bill at once.
+    await tx.$queryRaw`SELECT id FROM "Order" WHERE id = ${input.orderId} FOR UPDATE`;
+
+    const order = await tx.order.findUnique({
+      where: { id: input.orderId },
+      select: {
+        status: true,
+        total: true,
+        servicePercent: true,
+        taxPercent: true,
+        discountType: true,
+        discountValue: true,
+        items: { select: { priceSnapshot: true, qty: true } },
+      },
+    });
+    if (!order) throw new DomainError("Pesanan tidak ditemukan", 404);
+    if (!isPayable(order.status as OrderStatus)) {
+      throw new DomainError("Pesanan belum siap dibayar atau sudah lunas", 409);
+    }
+    assertTransition(order.status as OrderStatus, "PAID");
+
+    const totals = computeTotals(
+      order.items.map((item) => ({ price: item.priceSnapshot, qty: item.qty })),
+      order,
+    );
+    const paidRows = await tx.payment.aggregate({
+      where: { orderId: input.orderId },
+      _sum: { amount: true },
+    });
+    const paid = paidRows._sum.amount ?? 0;
+    const due = remaining(totals.total, paid);
+    if (due <= 0) throw new DomainError("Pesanan sudah lunas", 409);
+    if (input.method === "QRIS" && tendered > due) {
+      throw new DomainError("Nominal QRIS melebihi sisa tagihan");
+    }
+
+    const applied = Math.min(due, tendered);
+    const change = computeChange(due, tendered);
+    const settles = applied >= due;
+
     await tx.payment.create({
       data: {
         orderId: input.orderId,
@@ -535,8 +564,8 @@ export async function takePayment(input: {
     });
 
     if (settles) {
-      const result = await tx.order.updateMany({
-        where: { id: input.orderId, status: { in: ["READY", "SERVED"] } },
+      await tx.order.update({
+        where: { id: input.orderId },
         data: {
           status: "PAID",
           paymentMethod: input.method,
@@ -547,7 +576,6 @@ export async function takePayment(input: {
           ...moneyColumns(totals),
         },
       });
-      if (result.count === 0) throw new DomainError("Pesanan sudah dibayar atau void", 409);
     }
 
     await logAudit(

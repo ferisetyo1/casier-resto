@@ -1,4 +1,4 @@
-import { createOrder } from "@/lib/orders";
+import { createOrder, sendToKitchen } from "@/lib/orders";
 import { tableByToken } from "@/lib/menu";
 import { DomainError } from "@/lib/errors";
 
@@ -57,6 +57,10 @@ export async function POST(
       customerName: typeof body.name === "string" ? body.name : null,
       items,
     });
+    // A guest order must reach the kitchen immediately; the cashier never sees a draft.
+    if (order.status === "OPEN") {
+      await sendToKitchen(order.id, null).catch(() => undefined);
+    }
     return Response.json({ orderId: order.id, code: order.code }, { status: 201 });
   } catch (error) {
     if (error instanceof DomainError) {

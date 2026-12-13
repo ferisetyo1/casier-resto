@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   ORDER_STATUSES,
+  IllegalTransitionError,
   assertTransition,
   canTransition,
   isEditable,
@@ -41,8 +42,13 @@ test("cancelling an unpaid order is allowed, a paid one is not", () => {
   assert.equal(isVoidable("PAID"), false);
 });
 
-test("assertTransition throws a named error", () => {
-  assert.throws(() => assertTransition("PAID", "OPEN"), /tidak bisa berpindah/);
+test("assertTransition throws a named, user-facing error", () => {
+  assert.throws(() => assertTransition("PAID", "OPEN"), (error: unknown) => {
+    assert.ok(error instanceof IllegalTransitionError);
+    // The message is rendered to staff, so it must not leak enum names.
+    assert.ok(!/PAID|OPEN/.test(error.message), error.message);
+    return true;
+  });
 });
 
 test("only OPEN orders are editable, only READY/SERVED are payable", () => {

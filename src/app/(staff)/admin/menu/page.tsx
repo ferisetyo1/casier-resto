@@ -153,8 +153,57 @@ export default async function AdminMenuPage() {
                     </ActionForm>
                   </div>
 
-                  {item.options.length > 0 ? (
-                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                  <details className="mt-2 rounded-lg border border-line bg-paper px-3 py-2">
+                    <summary className="cursor-pointer text-xs font-medium text-muted hover:text-ink">
+                      Ubah menu
+                    </summary>
+                    <ActionForm action={saveMenuItemAction} className="mt-2 grid gap-2 sm:grid-cols-2">
+                      <input type="hidden" name="id" value={item.id} />
+                      <select
+                        name="categoryId"
+                        defaultValue={category.id}
+                        aria-label={`Kategori ${item.name}`}
+                        className="h-10 rounded-lg border border-line bg-surface px-2 text-sm"
+                      >
+                        {menu.map((target) => (
+                          <option key={target.id} value={target.id}>
+                            {target.name}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        name="name"
+                        defaultValue={item.name}
+                        required
+                        aria-label={`Nama menu ${item.name}`}
+                        className="h-10 rounded-lg border border-line bg-surface px-2 text-sm"
+                      />
+                      <input
+                        name="price"
+                        type="number"
+                        min={0}
+                        step={500}
+                        defaultValue={item.price}
+                        required
+                        aria-label={`Harga ${item.name}`}
+                        className="money h-10 rounded-lg border border-line bg-surface px-2 text-sm"
+                      />
+                      <input
+                        name="description"
+                        defaultValue={item.description ?? ""}
+                        placeholder="Deskripsi (opsional)"
+                        aria-label={`Deskripsi ${item.name}`}
+                        className="h-10 rounded-lg border border-line bg-surface px-2 text-sm"
+                      />
+                      <div className="sm:col-span-2">
+                        <SubmitButton size="sm" variant="secondary" block>
+                          Simpan perubahan
+                        </SubmitButton>
+                      </div>
+                    </ActionForm>
+                  </details>
+
+                  {item.options.length > 0 ? (                    <ul className="mt-2 flex flex-wrap gap-1.5">
                       {item.options.map((option) => (
                         <li
                           key={option.id}

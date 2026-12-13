@@ -1,6 +1,7 @@
 import { requireStaff } from "@/lib/session";
 import { getDailyReport } from "@/lib/report";
 import { formatIDR } from "@/lib/pricing";
+import { formatTime } from "@/lib/format";
 import { Card, Money, SectionTitle, Stat } from "@/components/ui";
 
 export const instant = false;
@@ -8,7 +9,7 @@ export const instant = false;
 export default async function AdminReportPage() {
   await requireStaff(["OWNER"]);
   const report = await getDailyReport();
-  const time = new Intl.DateTimeFormat("id-ID", { timeStyle: "short" });
+  
 
   return (
     <div className="space-y-6">
@@ -51,7 +52,7 @@ export default async function AdminReportPage() {
                     <Money value={row.total} muted />
                   </div>
                   <p className="text-xs text-danger">
-                    {row.reason ?? "tanpa alasan"} · {time.format(row.at)}
+                    {row.reason ?? "tanpa alasan"} · {formatTime(row.at)}
                   </p>
                 </div>
               ))
@@ -68,7 +69,7 @@ export default async function AdminReportPage() {
               report.shifts.map((shift) => (
                 <div key={shift.id} className="px-4 py-2.5 text-sm">
                   <div className="flex justify-between">
-                    <span>Shift {shift.closedAt ? time.format(shift.closedAt) : "—"}</span>
+                    <span>Shift {shift.closedAt ? formatTime(shift.closedAt) : "—"}</span>
                     <span
                       className={
                         shift.difference === 0 ? "money text-ok" : "money font-medium text-danger"

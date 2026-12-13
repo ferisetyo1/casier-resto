@@ -59,7 +59,7 @@ export function PayForm({
           name="amount"
           type="number"
           min={1}
-          step={1000}
+          step={1}
           value={amount}
           onChange={(event) => setAmount(Number(event.target.value))}
           required

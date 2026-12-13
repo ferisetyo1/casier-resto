@@ -45,7 +45,7 @@ export async function withSequenceRetry<T>(
   throw lastError;
 }
 
-function isUniqueViolation(error: unknown): boolean {
+export function isUniqueViolation(error: unknown): boolean {
   return (
     typeof error === "object" &&
     error !== null &&

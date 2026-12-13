@@ -77,6 +77,20 @@ export function remaining(total: number, paid: number): number {
   return Math.max(0, Math.trunc(total) - Math.trunc(paid));
 }
 
+type CashPayment = { method: string; amount: number };
+
+/**
+ * Cash the drawer gained from these payments. `amount` is already the net applied
+ * amount, so the change handed back must not be subtracted again.
+ */
+export function cashIn(payments: readonly CashPayment[]): number {
+  return payments.reduce((sum, payment) => (payment.method === "CASH" ? sum + payment.amount : sum), 0);
+}
+
+export function expectedCash(openingCash: number, payments: readonly CashPayment[]): number {
+  return openingCash + cashIn(payments);
+}
+
 function clampPercent(value: number): number {
   if (!Number.isFinite(value) || value < 0) return 0;
   return Math.min(value, 100);

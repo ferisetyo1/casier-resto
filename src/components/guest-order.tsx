@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { computeTotals, formatIDR } from "@/lib/pricing";
 import { cx } from "@/components/ui";
@@ -13,6 +13,7 @@ type Line = {
   unitPrice: number;
   optionId: string | null;
   optionName: string | null;
+  note: string;
   qty: number;
 };
 
@@ -40,6 +41,23 @@ export function GuestOrder({
       ? crypto.randomUUID()
       : `ref-${Math.random().toString(36).slice(2)}`,
   );
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // Cart sheet behaves like a modal: focus moves in, Escape closes, focus returns.
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const opener = triggerRef.current;
+    sheetRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSheetOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      opener?.focus();
+    };
+  }, [sheetOpen]);
 
   const visible = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -73,10 +91,15 @@ export function GuestOrder({
           unitPrice: item.price + (option?.priceDelta ?? 0),
           optionId: option?.id ?? null,
           optionName: option?.name ?? null,
+          note: "",
           qty: 1,
         },
       ];
     });
+  }
+
+  function setNote(key: string, note: string) {
+    setLines((current) => current.map((line) => (line.key === key ? { ...line, note } : line)));
   }
 
   function changeQty(key: string, delta: number) {
@@ -101,6 +124,7 @@ export function GuestOrder({
             menuItemId: line.menuItemId,
             optionId: line.optionId,
             qty: line.qty,
+            note: line.note.trim() || null,
           })),
         }),
       });
@@ -206,6 +230,7 @@ export function GuestOrder({
         <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface p-3 shadow-[0_-4px_20px_rgba(25,23,20,0.08)]">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <button
+              ref={triggerRef}
               type="button"
               onClick={() => setSheetOpen((open) => !open)}
               className="flex-1 rounded-lg border border-line px-4 py-3 text-left"
@@ -227,7 +252,11 @@ export function GuestOrder({
 
       {sheetOpen ? (
         <div className="fixed inset-0 z-30 flex items-end bg-ink/40" role="dialog" aria-modal="true" aria-label="Keranjang">
-          <div className="max-h-[85vh] w-full overflow-auto rounded-t-2xl bg-surface p-4">
+          <div
+            ref={sheetRef}
+            tabIndex={-1}
+            className="max-h-[85vh] w-full overflow-auto rounded-t-2xl bg-surface p-4 outline-none"
+          >
             <div className="mx-auto max-w-2xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-semibold">Pesanan meja {tableCode}</h2>
@@ -241,33 +270,43 @@ export function GuestOrder({
               </div>
               <ul className="mt-3 divide-y divide-line">
                 {lines.map((line) => (
-                  <li key={line.key} className="flex items-center gap-3 py-3">
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{line.name}</p>
-                      {line.optionName ? <p className="text-xs text-muted">{line.optionName}</p> : null}
+                  <li key={line.key} className="py-3">
+                    <div className="flex items-center gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium">{line.name}</p>
+                        {line.optionName ? <p className="text-xs text-muted">{line.optionName}</p> : null}
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-label={`Kurangi ${line.name}`}
+                          onClick={() => changeQty(line.key, -1)}
+                          className="size-11 rounded-md border border-line"
+                        >
+                          −
+                        </button>
+                        <span className="money w-7 text-center text-sm">{line.qty}</span>
+                        <button
+                          type="button"
+                          aria-label={`Tambah ${line.name}`}
+                          onClick={() => changeQty(line.key, 1)}
+                          className="size-11 rounded-md border border-line"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <p className="money w-24 text-right text-sm">
+                        {formatIDR(line.unitPrice * line.qty)}
+                      </p>
                     </div>
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        aria-label={`Kurangi ${line.name}`}
-                        onClick={() => changeQty(line.key, -1)}
-                        className="size-9 rounded-md border border-line"
-                      >
-                        −
-                      </button>
-                      <span className="money w-7 text-center text-sm">{line.qty}</span>
-                      <button
-                        type="button"
-                        aria-label={`Tambah ${line.name}`}
-                        onClick={() => changeQty(line.key, 1)}
-                        className="size-9 rounded-md border border-line"
-                      >
-                        +
-                      </button>
-                    </div>
-                    <p className="money w-24 text-right text-sm">
-                      {formatIDR(line.unitPrice * line.qty)}
-                    </p>
+                    <input
+                      value={line.note}
+                      onChange={(event) => setNote(line.key, event.target.value)}
+                      placeholder="Catatan (mis. tanpa sambal)"
+                      aria-label={`Catatan untuk ${line.name}`}
+                      maxLength={140}
+                      className="mt-2 h-10 w-full rounded-md border border-line px-2 text-xs"
+                    />
                   </li>
                 ))}
               </ul>

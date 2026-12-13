@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/session";
 import { getBoard } from "@/lib/orders";
-import { getOpenShift } from "@/lib/shifts";
+import { getOpenShift, cashIn } from "@/lib/shifts";
 import { formatIDR } from "@/lib/pricing";
 import { STATUS_LABEL } from "@/lib/order-status";
 import { AutoRefresh } from "@/components/auto-refresh";
@@ -18,13 +18,7 @@ const TYPE_LABEL = { DINE_IN: "Dine-in", TAKEAWAY: "Takeaway", DELIVERY: "Delive
 export default async function PosPage() {
   const session = await requireStaff(["CASHIER", "OWNER"]);
   const [board, shift] = await Promise.all([getBoard(), getOpenShift(session.staffId)]);
-  const cashSoFar = shift
-    ? shift.payments.reduce(
-        (sum, payment) =>
-          payment.method === "CASH" ? sum + payment.amount - (payment.change ?? 0) : sum,
-        0,
-      )
-    : 0;
+  const cashSoFar = shift ? cashIn(shift.payments) : 0;
 
   return (
     <div className="space-y-6">
@@ -92,7 +86,12 @@ export default async function PosPage() {
         empty="Belum ada pesanan baru."
       />
       <OrderSection title="Di dapur" orders={board.active} empty="Dapur sedang kosong." />
-      <OrderSection title="Siap diantar" orders={board.ready} empty="Tidak ada yang menunggu diantar." />
+      <OrderSection
+        title="Siap / disajikan"
+        hint="Menunggu pembayaran"
+        orders={board.ready}
+        empty="Tidak ada pesanan siap."
+      />
     </div>
   );
 }

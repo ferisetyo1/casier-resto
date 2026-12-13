@@ -26,7 +26,7 @@ export function ActionForm({
       {state.error && !hideError ? <FormError message={state.error} /> : null}
       {state.success ? (
         <p role="status" className="mt-2 text-xs font-medium text-ok">
-          {state.success === "ok" ? "" : state.success}
+          {state.success === "ok" ? "Tersimpan" : state.success}
         </p>
       ) : null}
     </form>

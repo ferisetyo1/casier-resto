@@ -4,11 +4,22 @@ import {
   computeChange,
   computeDiscount,
   computeTotals,
+  cashIn,
+  expectedCash,
   isCashSufficient,
   remaining,
 } from "./pricing.ts";
 
 const NO_DISCOUNT = { servicePercent: 0, taxPercent: 0 };
+
+test("cash in counts the net amount once and ignores non-cash", () => {
+  const payments = [
+    { method: "CASH", amount: 80000 },
+    { method: "QRIS", amount: 25000 },
+  ];
+  assert.equal(cashIn(payments), 80000);
+  assert.equal(expectedCash(200000, payments), 280000);
+});
 
 test("no tax, no service: total equals subtotal", () => {
   assert.deepEqual(computeTotals([{ price: 21000, qty: 2 }], NO_DISCOUNT), {

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 /** Polls the server component tree every 5s while the tab is visible. */
 export function AutoRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
   const router = useRouter();
+  const seconds = Math.round(intervalMs / 1000);
 
   useEffect(() => {
     let timer: ReturnType<typeof setInterval> | null = null;
@@ -21,7 +22,11 @@ export function AutoRefresh({ intervalMs = 5000 }: { intervalMs?: number }) {
     };
   }, [router, intervalMs]);
 
-  return null;
+  return (
+    <p role="status" className="sr-only">
+      Layar ini memperbarui diri otomatis setiap {seconds} detik.
+    </p>
+  );
 }
 
 export function PrintButton({ label = "Cetak" }: { label?: string }) {

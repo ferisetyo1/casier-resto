@@ -170,6 +170,12 @@ model Order {
   @@index([type, status])
 }
 
+/// Per-day order numbering. Increment atomically so concurrent tills never reuse a code.
+model OrderCounter {
+  dayKey String @id
+  value  Int    @default(0)
+}
+
 model OrderItem {
   id        String @id @default(cuid())
   orderId   String

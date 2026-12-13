@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { prisma } from "@/lib/db";
 import {
+  addItems,
   createOrder,
   sendToKitchen,
   tickItem,
@@ -45,21 +46,50 @@ async function main() {
   assert.equal(again.id, order.id, "clientRef makes the guest submit idempotent");
 
   await sendToKitchen(order.id);
+
+  // A second round is allowed while the kitchen still owns the order (spec story 10).
+  const queued = await getOrder(order.id);
+  assert.equal(queued?.status, "QUEUED");
+  const withExtras = await addItems(order.id, [{ menuItemId: menu[1].id, qty: 1 }]);
+  assert.equal(withExtras.items.length, 3, "extra item joins the same order");
+  assert.equal(withExtras.status, "QUEUED", "adding items keeps the kitchen working");
+
   for (const item of (await getOrder(order.id))!.items) {
     await tickItem(item.id, true);
   }
   const ready = await getOrder(order.id);
   assert.equal(ready?.status, "READY", "all items ready moves the order to READY");
 
+  // Partial payment first: the order stays open with the remainder due.
+  const partial = await takePayment({
+    orderId: order.id,
+    method: "CASH",
+    amount: 20000,
+    staffId: "flow-check",
+  });
+  assert.equal(partial?.status, "READY", "a partial payment does not close the order");
+  const partialPaid = partial!.payments.reduce((sum, payment) => sum + payment.amount, 0);
+  assert.equal(partialPaid, 20000);
+
   const paid = await takePayment({
     orderId: order.id,
     method: "CASH",
-    amount: order.total + 10000,
+    amount: withExtras.total - 20000 + 10000,
     staffId: "flow-check",
   });
   assert.equal(paid?.status, "PAID");
   assert.equal(paid?.change, 10000);
-  assert.equal(paid?.paidAmount, order.total);
+  assert.equal(paid?.paidAmount, withExtras.total);
+
+  // Distinct codes even when several orders are created back to back.
+  const back = await Promise.all([
+    createOrder({ type: "TAKEAWAY", source: "CASHIER", items: [{ menuItemId: menu[0].id, qty: 1 }] }),
+    createOrder({ type: "TAKEAWAY", source: "CASHIER", items: [{ menuItemId: menu[0].id, qty: 1 }] }),
+    createOrder({ type: "TAKEAWAY", source: "CASHIER", items: [{ menuItemId: menu[0].id, qty: 1 }] }),
+  ]);
+  const codes = new Set(back.map((entry) => entry.code));
+  assert.equal(codes.size, 3, "concurrent orders get unique codes");
+  await prisma.order.deleteMany({ where: { id: { in: back.map((entry) => entry.id) } } });
 
   const voidTarget = await createOrder({
     type: "TAKEAWAY",
@@ -74,7 +104,7 @@ async function main() {
     where: { orderId: order.id },
     _sum: { amount: true },
   });
-  assert.equal(total._sum.amount, order.total, "payment row records the settled amount");
+  assert.equal(total._sum.amount, withExtras.total, "payment rows record the settled amount");
 
   await prisma.order.deleteMany({ where: { id: { in: [order.id, voidTarget.id] } } });
   await prisma.auditLog.deleteMany({

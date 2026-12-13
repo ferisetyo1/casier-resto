@@ -27,7 +27,7 @@ export class IllegalTransitionError extends Error {
   readonly to: OrderStatus;
 
   constructor(from: OrderStatus, to: OrderStatus) {
-    super(`Pesanan tidak bisa berpindah dari ${from} ke ${to}`);
+    super(`Status pesanan ini tidak bisa menjadi "${STATUS_LABEL[to]}" sekarang`);
     this.name = "IllegalTransitionError";
     this.from = from;
     this.to = to;

@@ -6,6 +6,7 @@ import { listTables, getMenu } from "@/lib/menu";
 import { getSettings } from "@/lib/settings";
 import { formatIDR, remaining } from "@/lib/pricing";
 import { STATUS_LABEL } from "@/lib/order-status";
+import { formatTime } from "@/lib/format";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { sendOrderAction, serveOrderAction } from "@/app/actions/orders";
 import { AddItems } from "@/components/add-items";
@@ -33,6 +34,7 @@ export default async function OrderPage({ params }: PageProps<"/pos/order/[id]">
   const paid = order.payments.reduce((sum, payment) => sum + payment.amount, 0);
   const due = remaining(order.total, paid);
   const editable = order.status === "OPEN";
+  const addable = editable || order.status === "QUEUED" || order.status === "PREPARING";
   const closable = order.status !== "PAID" && order.status !== "VOID";
   const candidates = board.open
     .filter((candidate) => candidate.id !== order.id && candidate.type === order.type)
@@ -108,7 +110,7 @@ export default async function OrderPage({ params }: PageProps<"/pos/order/[id]">
                 </li>
               ))}
             </ul>
-            {editable ? (
+            {addable ? (
               <div className="border-t border-line p-3">
                 <AddItems orderId={order.id} menu={menu} taxPercent={settings.taxPercent} />
               </div>
@@ -182,7 +184,8 @@ export default async function OrderPage({ params }: PageProps<"/pos/order/[id]">
                 </SubmitButton>
               </ActionForm>
               <p className="text-center text-[11px] text-muted">
-                Setelah dikirim, item tidak bisa diubah. Tambahan jadi pesanan baru.
+                Setelah dikirim, item lama tidak bisa diubah. Item tambahan masuk sebagai
+                putaran baru ke dapur.
               </p>
             </Card>
           ) : null}
@@ -237,7 +240,7 @@ export default async function OrderPage({ params }: PageProps<"/pos/order/[id]">
 
           <p className="text-center text-[11px] text-muted">
             Status: {STATUS_LABEL[order.status]} · dibuat{" "}
-            {new Intl.DateTimeFormat("id-ID", { timeStyle: "short" }).format(order.createdAt)}
+            {formatTime(order.createdAt)}
           </p>
         </aside>
       </div>
