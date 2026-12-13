@@ -51,6 +51,7 @@ function parseItems(raw: FormDataEntryValue | null): NewOrderItem[] {
 
 export async function createOrderAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const session = await requireStaff(CASHIER);
+  let orderId: string;
   try {
     const order = await createOrder({
       tableId: (formData.get("tableId") as string) || null,
@@ -63,23 +64,27 @@ export async function createOrderAction(_prev: ActionState, formData: FormData):
       createdByStaffId: session.staffId,
       items: parseItems(formData.get("items")),
     });
+    orderId = order.id;
     revalidateOrders();
-    redirect(`/pos/order/${order.id}`);
   } catch (error) {
     return { error: errorMessage(error) };
   }
+  // redirect() throws, so it must stay outside the catch or it becomes an error message.
+  redirect(`/pos/order/${orderId}`);
 }
 
 export async function sendOrderAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const session = await requireStaff(CASHIER);
   const orderId = String(formData.get("orderId") ?? "");
+  let printedId: string;
   try {
     const order = await sendToKitchen(orderId, session.staffId);
+    printedId = order.id;
     revalidateOrders();
-    redirect(`/print/kitchen/${order.id}`);
   } catch (error) {
     return { error: errorMessage(error) };
   }
+  redirect(`/print/kitchen/${printedId}`);
 }
 
 export async function tickItemAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
