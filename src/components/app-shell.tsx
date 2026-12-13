@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/actions/auth";
 import { cx } from "@/components/ui";
+import { roleLabel } from "@/lib/roles";
 import type { Session } from "@/lib/session";
 import type { StaffRole } from "@/generated/prisma/enums";
 
@@ -83,6 +84,3 @@ export function AppShell({
   );
 }
 
-export function roleLabel(role: StaffRole): string {
-  return role === "OWNER" ? "Pemilik" : role === "CASHIER" ? "Kasir" : "Dapur";
-}

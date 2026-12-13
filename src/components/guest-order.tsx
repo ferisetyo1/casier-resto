@@ -22,11 +22,13 @@ export function GuestOrder({
   tableCode,
   categories,
   taxPercent,
+  servicePercent,
 }: {
   qrToken: string;
   tableCode: string;
   categories: MenuCategory[];
   taxPercent: number;
+  servicePercent: number;
 }) {
   const router = useRouter();
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -74,7 +76,7 @@ export function GuestOrder({
 
   const totals = computeTotals(
     lines.map((line) => ({ price: line.unitPrice, qty: line.qty })),
-    { servicePercent: 0, taxPercent },
+    { servicePercent, taxPercent },
   );
 
   function add(item: MenuCategory["items"][number], option?: { id: string; name: string; priceDelta: number }) {
@@ -327,6 +329,12 @@ export function GuestOrder({
                   <dt>Subtotal</dt>
                   <dd className="money">{formatIDR(totals.subtotal)}</dd>
                 </div>
+                {totals.service > 0 ? (
+                  <div className="flex justify-between text-muted">
+                    <dt>Service {servicePercent}%</dt>
+                    <dd className="money">{formatIDR(totals.service)}</dd>
+                  </div>
+                ) : null}
                 {totals.tax > 0 ? (
                   <div className="flex justify-between text-muted">
                     <dt>PPN</dt>

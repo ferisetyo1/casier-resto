@@ -30,7 +30,13 @@ export default async function GuestMenuPage({ params }: PageProps<"/[qrToken]">)
           </div>
         </div>
       </div>
-      <GuestOrder qrToken={qrToken} tableCode={table.code} categories={menu} taxPercent={settings.taxPercent} />
+      <GuestOrder
+        qrToken={qrToken}
+        tableCode={table.code}
+        categories={menu}
+        taxPercent={settings.taxPercent}
+        servicePercent={settings.servicePercent}
+      />
     </div>
   );
 }

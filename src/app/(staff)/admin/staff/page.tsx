@@ -3,7 +3,7 @@ import { listStaff } from "@/lib/staff";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { saveStaffAction } from "@/app/actions/admin";
 import { Card } from "@/components/ui";
-import { roleLabel } from "@/components/app-shell";
+import { roleLabel } from "@/lib/roles";
 
 export const instant = false;
 
