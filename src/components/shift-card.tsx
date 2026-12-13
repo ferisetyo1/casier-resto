@@ -27,7 +27,7 @@ export function ShiftCard({
             name="openingCash"
             type="number"
             min={0}
-            step={1000}
+            step={1}
             defaultValue={200000}
             aria-label="Modal awal"
             className="h-11 w-36 rounded-lg border border-line px-3 text-sm"
@@ -66,7 +66,7 @@ export function ShiftCard({
               name="countedCash"
               type="number"
               min={0}
-              step={1000}
+              step={1}
               required
               className="h-11 w-36 rounded-lg border border-line px-3 text-sm"
             />

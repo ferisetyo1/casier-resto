@@ -26,6 +26,22 @@ export function PayForm({
     .filter((value, index, list) => list.indexOf(value) === index)
     .slice(0, 4);
 
+  if (remaining <= 0) {
+    return (
+      <ActionForm action={paymentAction} className="space-y-3">
+        <input type="hidden" name="orderId" value={orderId} />
+        <input type="hidden" name="method" value="CASH" />
+        <input type="hidden" name="amount" value="0" />
+        <p className="text-sm text-muted">
+          Tagihan nol setelah diskon. Pesanan ditutup tanpa mengambil uang.
+        </p>
+        <SubmitButton block size="lg" pendingLabel="Memproses…">
+          Tutup pesanan
+        </SubmitButton>
+      </ActionForm>
+    );
+  }
+
   return (
     <ActionForm action={paymentAction} className="space-y-4">
       <input type="hidden" name="orderId" value={orderId} />

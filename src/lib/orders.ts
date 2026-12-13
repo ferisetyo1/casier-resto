@@ -509,7 +509,7 @@ export async function takePayment(input: {
   shiftId?: string | null;
 }) {
   const tendered = Math.trunc(Number(input.amount));
-  if (!Number.isFinite(tendered) || tendered <= 0) throw new DomainError("Nominal pembayaran tidak valid");
+  if (!Number.isFinite(tendered) || tendered < 0) throw new DomainError("Nominal pembayaran tidak valid");
 
   return prisma.$transaction(async (tx) => {
     // Lock the row so two tills cannot settle (or overpay) the same bill at once.
@@ -543,7 +543,33 @@ export async function takePayment(input: {
     });
     const paid = paidRows._sum.amount ?? 0;
     const due = remaining(totals.total, paid);
-    if (due <= 0) throw new DomainError("Pesanan sudah lunas", 409);
+    if (due <= 0) {
+      // A fully discounted bill (total 0) still has to close, and it moves no cash.
+      if (totals.total > 0) throw new DomainError("Pesanan sudah lunas", 409);
+      await tx.order.update({
+        where: { id: input.orderId },
+        data: {
+          status: "PAID",
+          paidAmount: paid,
+          change: 0,
+          paidByStaffId: input.staffId,
+          paidAt: new Date(),
+          ...moneyColumns(totals),
+        },
+      });
+      await logAudit(
+        {
+          staffId: input.staffId,
+          action: "order.comp",
+          entity: "Order",
+          entityId: input.orderId,
+          detail: `tagihan nol, dibayar ${paid}`,
+        },
+        tx,
+      );
+      return tx.order.findUnique({ where: { id: input.orderId }, select: orderSelect });
+    }
+    if (tendered <= 0) throw new DomainError("Nominal pembayaran tidak valid");
     if (input.method === "QRIS" && tendered > due) {
       throw new DomainError("Nominal QRIS melebihi sisa tagihan");
     }

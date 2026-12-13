@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { prisma } from "@/lib/db";
 import {
   addItems,
+  applyDiscount,
   createOrder,
   sendToKitchen,
   tickItem,
@@ -100,15 +101,38 @@ async function main() {
   await voidOrder(voidTarget.id, "Uji void otomatis");
   assert.equal((await getOrder(voidTarget.id))?.status, "VOID");
 
+  // A 100% comp must still be closeable and must not touch the drawer.
+  const compTarget = await createOrder({
+    type: "TAKEAWAY",
+    source: "CASHIER",
+    items: [{ menuItemId: menu[0].id, qty: 1 }],
+  });
+  await sendToKitchen(compTarget.id);
+  for (const item of (await getOrder(compTarget.id))!.items) await tickItem(item.id, true);
+  await applyDiscount(
+    compTarget.id,
+    { type: "PERCENT", value: 100, reason: "Komp manajemen" },
+    { staffId: "flow-check", role: "OWNER" },
+  );
+  const comp = await takePayment({
+    orderId: compTarget.id,
+    method: "CASH",
+    amount: 0,
+    staffId: "flow-check",
+  });
+  assert.equal(comp?.status, "PAID", "zero-total order can be closed");
+  assert.equal(comp?.paidAmount, 0);
+  assert.equal(comp?.payments.length, 0, "a comp moves no cash");
+
   const total = await prisma.payment.aggregate({
     where: { orderId: order.id },
     _sum: { amount: true },
   });
   assert.equal(total._sum.amount, withExtras.total, "payment rows record the settled amount");
 
-  await prisma.order.deleteMany({ where: { id: { in: [order.id, voidTarget.id] } } });
+  await prisma.order.deleteMany({ where: { id: { in: [order.id, voidTarget.id, compTarget.id] } } });
   await prisma.auditLog.deleteMany({
-    where: { entityId: { in: [order.id, voidTarget.id] } },
+    where: { entityId: { in: [order.id, voidTarget.id, compTarget.id] } },
   });
 
   console.log("flow-check ok:", {
