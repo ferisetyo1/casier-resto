@@ -1,0 +1,252 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum StaffRole {
+  OWNER
+  CASHIER
+  KITCHEN
+}
+
+enum OrderStatus {
+  OPEN
+  QUEUED
+  PREPARING
+  READY
+  SERVED
+  PAID
+  VOID
+}
+
+enum OrderSource {
+  CASHIER
+  SELF
+}
+
+enum OrderType {
+  DINE_IN
+  TAKEAWAY
+  DELIVERY
+}
+
+enum OrderItemStatus {
+  QUEUED
+  READY
+}
+
+enum PaymentMethod {
+  CASH
+  QRIS
+}
+
+enum DiscountType {
+  NONE
+  PERCENT
+  AMOUNT
+}
+
+enum Station {
+  KITCHEN
+  BAR
+}
+
+enum ServiceRequestType {
+  CALL
+  BILL
+}
+
+enum ServiceRequestStatus {
+  OPEN
+  DONE
+}
+
+model Staff {
+  id        String    @id @default(cuid())
+  name      String
+  pinHash   String
+  pinSalt   String
+  role      StaffRole
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String
+  station   Station    @default(KITCHEN)
+  sortOrder Int        @default(0)
+  items     MenuItem[]
+}
+
+model MenuItem {
+  id          String       @id @default(cuid())
+  categoryId  String
+  category    Category     @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name        String
+  price       Int
+  description String?
+  available   Boolean      @default(true)
+  sortOrder   Int          @default(0)
+  options     MenuOption[]
+
+  @@index([categoryId, sortOrder])
+}
+
+model MenuOption {
+  id         String   @id @default(cuid())
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  name       String
+  priceDelta Int      @default(0)
+  sortOrder  Int      @default(0)
+
+  @@index([menuItemId, sortOrder])
+}
+
+model TableResto {
+  id      String  @id @default(cuid())
+  code    String  @unique
+  seats   Int     @default(4)
+  qrToken String  @unique
+  orders  Order[]
+}
+
+model Order {
+  id        String  @id @default(cuid())
+  dayKey    String
+  code      String
+  clientRef String?
+
+  tableId String?
+  table   TableResto? @relation(fields: [tableId], references: [id])
+
+  source OrderSource @default(CASHIER)
+  type   OrderType   @default(DINE_IN)
+  status OrderStatus @default(OPEN)
+
+  customerName    String?
+  customerPhone   String?
+  deliveryAddress String?
+  note            String?
+
+  gross           Int          @default(0)
+  subtotal        Int          @default(0)
+  discountType    DiscountType @default(NONE)
+  discountValue   Int          @default(0)
+  discountAmount  Int          @default(0)
+  discountReason  String?
+  servicePercent  Float        @default(0)
+  service         Int          @default(0)
+  taxPercent      Float        @default(0)
+  tax             Int          @default(0)
+  total           Int          @default(0)
+
+  paymentMethod PaymentMethod?
+  paidAmount    Int?
+  change        Int?
+  voidReason    String?
+
+  createdByStaffId String?
+  paidByStaffId    String?
+  voidByStaffId    String?
+
+  paidAt    DateTime?
+  sentAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  items    OrderItem[]
+  payments Payment[]
+
+  @@unique([dayKey, code])
+  @@unique([tableId, clientRef])
+  @@index([status, createdAt])
+  @@index([paidAt])
+  @@index([type, status])
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String?
+
+  nameSnapshot     String
+  priceSnapshot    Int
+  optionName       String?
+  optionPriceDelta Int    @default(0)
+  qty              Int
+  note             String?
+  station          Station          @default(KITCHEN)
+  status           OrderItemStatus  @default(QUEUED)
+
+  @@index([orderId])
+}
+
+model Payment {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method    PaymentMethod
+  amount    Int
+  change    Int     @default(0)
+  staffId   String?
+  shiftId   String?
+  shift     Shift?  @relation(fields: [shiftId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@index([shiftId])
+}
+
+model Shift {
+  id           String    @id @default(cuid())
+  staffId      String
+  openingCash  Int
+  closingCash  Int?
+  expectedCash Int?
+  difference   Int?
+  openedAt     DateTime  @default(now())
+  closedAt     DateTime?
+  payments     Payment[]
+
+  @@index([staffId, closedAt])
+}
+
+model ServiceRequest {
+  id         String               @id @default(cuid())
+  tableId    String
+  type       ServiceRequestType
+  status     ServiceRequestStatus @default(OPEN)
+  createdAt  DateTime             @default(now())
+  resolvedAt DateTime?
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  staffId   String?
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([action, createdAt])
+}
+
+model Settings {
+  id             Int    @id @default(1)
+  restaurantName String @default("Kasir Resto")
+  address        String @default("")
+  phone          String @default("")
+  servicePercent Float  @default(0)
+  taxPercent     Float  @default(0)
+}

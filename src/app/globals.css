@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f4f0;
+  --color-surface: #ffffff;
+  --color-ink: #191714;
+  --color-muted: #6b6560;
+  --color-line: #e4ded3;
+  --color-brand: #b3401c;
+  --color-brand-strong: #91330f;
+  --color-brand-soft: #fbe9e1;
+  --color-ok: #0f6b45;
+  --color-ok-soft: #e3f3ea;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf0d5;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe6e4;
+  --color-neutral-soft: #efece6;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand-strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@utility money {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt {
+    box-shadow: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}
