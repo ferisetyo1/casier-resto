@@ -23,6 +23,9 @@ Isi: alur kasir → dapur → struk, pita "Menu andalan" berisi 4 hidangan demo 
 (`Nasi Goreng Kampung` 27.000, `Sate Ayam 10 Tusuk` 35.000, `Ayam Bakar Sambal Ijo` 38.000,
 `Es Teh Manis` 8.000), lima keuntungan utama, CTA `casier-resto.vercel.app`, baris PIN demo.
 Angka dan nama di poster berasal dari data demo (Warung Rasa, A1-001/A1-004/B2-005/TA-006).
+Tipografi: judul dan heading pakai Playfair Display 700, teks isi dan label pakai Inter.
+Tangkapan layar di poster (`pos.png`, `guest-status.png`) dan layar ponsel tamu (`guest-menu.png`)
+diambil ulang setiap kali tema UI berubah.
 
 Foto menu adalah ilustrasi stok, bukan foto pelanggan — diberi catatan `*foto menu ilustrasi` di footer.
 Sumber (Unsplash License, atribusi tidak wajib):
