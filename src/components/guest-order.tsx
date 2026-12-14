@@ -186,7 +186,7 @@ export function GuestOrder({
                 {category.items.map((item) => (
                   <li
                     key={item.id}
-                    className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(25,23,20,0.04)] sm:flex"
+                    className="flex overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(25,23,20,0.04)]"
                   >
                     {item.imageUrl ? (
                       // ponytail: plain <img> keeps a broken blob from breaking layout; next/image when bandwidth matters.
@@ -196,17 +196,17 @@ export function GuestOrder({
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-auto sm:w-36 sm:shrink-0 sm:self-stretch"
+                        className="w-24 shrink-0 self-stretch object-cover sm:w-36"
                       />
                     ) : (
                       <div
                         aria-hidden
-                        className="flex aspect-[4/3] w-full items-center justify-center bg-paper text-muted/60 sm:aspect-auto sm:h-auto sm:w-36 sm:shrink-0 sm:self-stretch"
+                        className="flex w-24 shrink-0 items-center justify-center self-stretch bg-paper text-muted/60 sm:w-36"
                       >
                         <UtensilsGlyph />
                       </div>
                     )}
-                    <div className="min-w-0 flex-1 p-4">
+                    <div className="min-w-0 flex-1 p-3 sm:p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="text-sm font-semibold">{item.name}</p>

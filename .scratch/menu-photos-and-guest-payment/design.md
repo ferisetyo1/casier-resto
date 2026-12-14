@@ -67,23 +67,24 @@ flowchart TD
 
 ## Wireframes
 
-### Menu card with photo — guest (`/[qrToken]`), 360 px
+### Menu card with photo — guest (`/[qrToken]`), 358 px
 
 ```
 ┌──────────────────────────────┐
-│ ┌──────────────────────────┐ │
-│ │        photo 4:3         │ │  object-cover, rounded-t-xl
-│ │      (placeholder:       │ │  placeholder = bg-paper + utensils
-│ │       utensils glyph)    │ │
-│ └──────────────────────────┘ │
-│ Nasi Goreng Kampung          │  16 px semibold, 2-line clamp
-│ Rp 27.000        [ Tambah ]  │  money tabular, 44 px button
+│ ┌──────┐ Nasi Goreng Kampung │  thumbnail 96 px, self-stretch
+│ │ foto │ Telur, ayam, kerupuk │  nama 14 semibold, deskripsi 11 muted
+│ │ 96px │ Rp 27.000            │  harga 14 semibold, tabular
+│ └──────┘ [ Tambah ]           │  pill outline 30 px
 └──────────────────────────────┘
 ```
 
-Two cards per row at ≥ 640 px, one per row below (photo 16:9 on phone to save
-height). Photo box has a fixed aspect ratio so a late-loading image never shifts
-the price row.
+Satu bentuk untuk semua lebar layar: baris ringkas dengan thumbnail di kiri, jadi sembilan menu muat
+tanpa scroll panjang. Di ponsel kartu 358 px dengan thumbnail 96 px; di ≥ 1024 px daftar jadi dua
+kolom kartu 492 px dengan thumbnail 144 px (`sm:`/`lg:` hanya mengubah ukuran). Tanpa foto, thumbnail
+diganti kotak `bg-paper` bergambar alat makan, jadi tinggi kartu tetap.
+
+Draf awal memakai foto 4:3 selebar kartu; diganti karena di 390 px satu kartu setinggi 370 px (hanya
+dua hidangan terlihat) dan di desktop satu kolom 672 px menyisakan banyak ruang kosong.
 
 ### Photo slot — `/admin/menu` item edit
 
@@ -157,7 +158,7 @@ for the photo box so guest and staff cards cannot drift:
 
 | Element | Spec |
 | --- | --- |
-| Photo box | `aspect-[4/3] sm:aspect-[4/3]`, `overflow-hidden rounded-t-xl bg-paper`, `<img class="h-full w-full object-cover">`, `loading="lazy"`, `decoding="async"`, empty `alt` when the name is adjacent |
+| Photo box | `w-24 shrink-0 self-stretch object-cover sm:w-36` di dalam baris flex, `loading="lazy"`, `decoding="async"`, `alt` kosong (nama ada di sebelahnya); placeholder = kotak yang sama dengan `bg-paper` + glyph alat makan |
 | Placeholder | utensils glyph 24 px, `text-muted/60`, centred, same box |
 | Photo upload slot | 96 px thumb, secondary button `Pilih foto`, ghost `Hapus foto`, hint text `text-xs text-muted` |
 | Method buttons (guest) | 2-up grid, 48 px tall, `aria-pressed`, brand border when selected (matches cashier pay form) |
@@ -177,12 +178,12 @@ Typography, spacing, radius, touch targets: unchanged from `pos-core` design.
 
 ## Design file
 
-Authored in FigCraft for this increment (the ADR 0004 deferral applied to the greenfield release only), exported as `.fig`, and imported into the project's Figma file.
+Authored and kept in FigCraft for this increment (the ADR 0004 deferral applied to the greenfield release only). Since v1.1.0 the `.figcraft` file is the design source; the `.fig` export is an archive and the Figma import is paused by request.
 
-Figma: <https://www.figma.com/design/wvaBWYJTqWy8P8M7kgvqF4> — *Kasir Resto — Design*
+Figma (last archived snapshot): <https://www.figma.com/design/wvaBWYJTqWy8P8M7kgvqF4> — *Kasir Resto — Design*
 Source: `design/kasir-resto-design.figcraft`, `design/kasir-resto-flyer.fig`
 
-Frames: menu card with photo, menu card without photo, admin photo slot, guest pay card (idle / pending / expired), mock checkout (QRIS + VA), receipt payment line.
+Frames: menu card with photo, menu card without photo, guest menu desktop (2 columns), admin photo slot, guest pay card (idle / pending / expired), mock checkout (QRIS + VA), receipt payment line.
 
 ## Open questions
 

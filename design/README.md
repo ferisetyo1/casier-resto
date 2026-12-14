@@ -1,8 +1,11 @@
 # Design assets
 
-Dua kelompok aset, keduanya berasal dari dokumen FigCraft yang diekspor ke `.fig` lalu diimpor ke Figma.
+Dua kelompok aset, keduanya berasal dari dokumen FigCraft.
 
-Figma (design of record): <https://www.figma.com/design/wvaBWYJTqWy8P8M7kgvqF4> — *Kasir Resto — Design*
+Sumber desain: `kasir-resto-design.figcraft` di folder ini. Sejak v1.1.0 perubahan desain dikerjakan
+langsung di FigCraft (`figcraft.open_file`), tanpa impor ulang ke Figma; ekspor `.fig` tetap dibuat
+sebagai arsip. Snapshot Figma terakhir (arsip, tidak lagi diperbarui):
+<https://www.figma.com/design/wvaBWYJTqWy8P8M7kgvqF4> — *Kasir Resto — Design*
 
 | Berkas | Isi |
 | --- | --- |
@@ -31,11 +34,19 @@ Sumber (Unsplash License, atribusi tidak wajib):
 
 ## Memperbarui
 
-1. Edit frame `Poster · Kasir Resto v1.0` di FigCraft (`figcraft.open_file` → `design/kasir-resto-design.figcraft`).
+1. Buka `design/kasir-resto-design.figcraft` di FigCraft (`figcraft.open_file`).
 2. Ganti gambar di `shots/` bila tampilan aplikasi berubah, lalu `image.place` ulang.
-3. `design.audit` (harus 0 high/medium) dan `screenshot` untuk cek visual.
-4. Ekspor PNG 1× + 2× dan `.fig`, lalu impor `.fig` ke Figma.
+3. `design.audit` (tanpa temuan high) dan `screenshot` untuk cek visual.
+4. Ekspor PNG 1× + 2× poster plus `.fig` sebagai arsip, lalu `save_file` dokumen `.figcraft`.
+5. Commit `design/` bersama perubahan kode yang menghasilkan tangkapan layar itu.
 
-Catatan Figma: akun Free hanya boleh 3 file, jadi impor ulang berarti **pindahkan file lama ke Trash
-lebih dulu**, impor `.fig` baru, lalu ganti nama menjadi *Kasir Resto — Design*. URL file berubah
-setiap impor — perbarui tautan di `design/README.md` dan `.scratch/menu-photos-and-guest-payment/design.md`.
+## Frame desain
+
+| Frame | Isi |
+| --- | --- |
+| `Guest menu card · with photo` | kartu tamu 360 px, thumbnail 96 px di kiri, teks + tombol `Tambah` di kanan |
+| `Guest menu card · no photo` | bentuk sama, thumbnail diganti placeholder |
+| `Guest menu · desktop 2 kolom` | daftar 1040 px: dua kolom kartu 492 px, thumbnail 144 px |
+| `Admin · photo slot` | slot unggah di `/admin/menu` |
+| `Guest status · …`, `Mock checkout · …`, `Receipt · payment line` | layar bayar online (belum dirilis) |
+| `Poster · Kasir Resto v1.1` | poster 1240×2270 |
