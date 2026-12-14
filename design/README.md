@@ -2,7 +2,7 @@
 
 Dua kelompok aset, keduanya berasal dari dokumen FigCraft yang diekspor ke `.fig` lalu diimpor ke Figma.
 
-Figma (design of record): <https://www.figma.com/design/J59VbobU6YuZSJy0qYEHGt> — *Kasir Resto — Design*
+Figma (design of record): <https://www.figma.com/design/wvaBWYJTqWy8P8M7kgvqF4> — *Kasir Resto — Design*
 
 | Berkas | Isi |
 | --- | --- |

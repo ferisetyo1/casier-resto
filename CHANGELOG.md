@@ -10,7 +10,7 @@ Foto menu: satu foto per item yang diunggah Pemilik, tampil di menu tamu QR dan 
 
 - **Foto menu** (`/admin/menu` → tiap menu): unggah/ganti/hapus satu foto, maksimal 4 MB, JPG/PNG/WebP. Tipe berkas diperiksa dari magic bytes, bukan nama file atau MIME yang dikirim browser.
 - **Penyimpanan**: Vercel Blob publik (`casier-resto-menu`, region `sin1`) lewat OIDC; foto lama dihapus setelah foto baru tersimpan.
-- **Tamu**: kartu menu QR menampilkan foto 4:3 selebar kartu; menu tanpa foto memakai kotak placeholder bergambar alat makan, jadi tinggi kartu tetap seragam.
+- **Tamu**: kartu menu QR menampilkan foto 4:3 selebar kartu di ponsel; di layar lebar kartu jadi dua kolom dengan foto 144 px di kiri, jadi menu tidak lagi berupa satu kolom foto raksasa.
 - **Kasir**: pemilih "Tambah item" menampilkan thumbnail 40 px di samping nama menu.
 - **Jejak audit**: `menu.item.photo` dan `menu.item.photo.remove`.
 
