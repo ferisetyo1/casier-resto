@@ -6,12 +6,15 @@ import {
   createCategoryAction,
   createTableAction,
   deleteOptionAction,
+  removeMenuItemPhotoAction,
   saveMenuItemAction,
+  saveMenuItemPhotoAction,
   saveOptionAction,
   setStationAction,
   toggleMenuItemAction,
 } from "@/app/actions/admin";
 import { Card, SectionTitle } from "@/components/ui";
+import { PHOTO_MIME } from "@/lib/photo";
 
 export const instant = false;
 
@@ -151,6 +154,46 @@ export default async function AdminMenuPage() {
                         {item.available ? "Tandai habis" : "Tandai tersedia"}
                       </SubmitButton>
                     </ActionForm>
+                  </div>
+
+                  <div className="mt-2 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-paper px-3 py-2">
+                    {item.imageUrl ? (
+                      // ponytail: plain <img> keeps a broken blob from breaking layout; next/image when bandwidth matters.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.imageUrl}
+                        alt={`Foto ${item.name}`}
+                        className="h-[72px] w-24 shrink-0 rounded-md border border-line object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-[72px] w-24 shrink-0 items-center justify-center rounded-md border border-dashed border-line text-[10px] text-muted">
+                        Tanpa foto
+                      </div>
+                    )}
+                    <div className="min-w-[180px] flex-1 space-y-1">
+                      <ActionForm action={saveMenuItemPhotoAction} className="flex flex-wrap items-center gap-2">
+                        <input type="hidden" name="id" value={item.id} />
+                        <input
+                          type="file"
+                          name="file"
+                          required
+                          accept={PHOTO_MIME.join(",")}
+                          aria-label={`Foto ${item.name}`}
+                          className="text-xs file:mr-2 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white"
+                        />
+                        <SubmitButton size="sm" variant="secondary">
+                          {item.imageUrl ? "Ganti foto" : "Unggah foto"}
+                        </SubmitButton>
+                      </ActionForm>
+                      {item.imageUrl ? (
+                        <ActionForm action={removeMenuItemPhotoAction}>
+                          <input type="hidden" name="id" value={item.id} />
+                          <SubmitButton size="sm" variant="ghost">
+                            Hapus foto
+                          </SubmitButton>
+                        </ActionForm>
+                      ) : null}
+                    </div>
                   </div>
 
                   <details className="mt-2 rounded-lg border border-line bg-paper px-3 py-2">

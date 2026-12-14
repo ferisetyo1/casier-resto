@@ -186,39 +186,59 @@ export function GuestOrder({
                 {category.items.map((item) => (
                   <li
                     key={item.id}
-                    className="rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(25,23,20,0.04)]"
+                    className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(25,23,20,0.04)]"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-semibold">{item.name}</p>
-                        {item.description ? (
-                          <p className="mt-0.5 text-xs text-muted">{item.description}</p>
-                        ) : null}
-                        <p className="money mt-1 text-sm text-ink">{formatIDR(item.price)}</p>
+                    {item.imageUrl ? (
+                      // ponytail: plain <img> keeps a broken blob from breaking layout; next/image when bandwidth matters.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.imageUrl}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden
+                        className="flex aspect-[4/3] w-full items-center justify-center bg-paper text-muted/60"
+                      >
+                        <UtensilsGlyph />
                       </div>
-                    </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {item.options.length > 0 ? (
-                        item.options.map((option) => (
+                    )}
+                    <div className="p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <p className="text-sm font-semibold">{item.name}</p>
+                          {item.description ? (
+                            <p className="mt-0.5 text-xs text-muted">{item.description}</p>
+                          ) : null}
+                          <p className="money mt-1 text-sm text-ink">{formatIDR(item.price)}</p>
+                        </div>
+                      </div>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {item.options.length > 0 ? (
+                          item.options.map((option) => (
+                            <button
+                              key={option.id}
+                              type="button"
+                              onClick={() => add(item, option)}
+                              className="rounded-full border border-line px-3 py-1.5 text-xs font-medium hover:border-brand hover:text-brand"
+                            >
+                              {option.name}
+                              {option.priceDelta ? ` +${formatIDR(option.priceDelta)}` : ""}
+                            </button>
+                          ))
+                        ) : (
                           <button
-                            key={option.id}
                             type="button"
-                            onClick={() => add(item, option)}
+                            onClick={() => add(item)}
                             className="rounded-full border border-line px-3 py-1.5 text-xs font-medium hover:border-brand hover:text-brand"
                           >
-                            {option.name}
-                            {option.priceDelta ? ` +${formatIDR(option.priceDelta)}` : ""}
+                            Tambah
                           </button>
-                        ))
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => add(item)}
-                          className="rounded-full border border-line px-3 py-1.5 text-xs font-medium hover:border-brand hover:text-brand"
-                        >
-                          Tambah
-                        </button>
-                      )}
+                        )}
+                      </div>
                     </div>
                   </li>
                 ))}
@@ -369,6 +389,17 @@ export function GuestOrder({
         </div>
       ) : null}
     </div>
+  );
+}
+
+function UtensilsGlyph() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <path d="M7 3v7a2 2 0 0 0 4 0V3" />
+      <path d="M9 10v11" />
+      <path d="M16 3c-1.5 1.5-2 3-2 5.5S15 13 16 13v8" />
+      <path d="M16 3c1.5 1.5 2 3 2 5.5S17 13 16 13" />
+    </svg>
   );
 }
 

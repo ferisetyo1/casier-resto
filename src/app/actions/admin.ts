@@ -14,6 +14,7 @@ import {
   toggleMenuItem,
 } from "@/lib/menu";
 import { saveSettings } from "@/lib/settings";
+import { removeMenuItemPhoto, saveMenuItemPhoto } from "@/lib/menu-images";
 import { createStaff, updateStaff } from "@/lib/staff";
 import { logAudit } from "@/lib/audit";
 import { getSettings } from "@/lib/settings";
@@ -80,6 +81,34 @@ export async function toggleMenuItemAction(_p: ActionState, fd: FormData): Promi
     await logAudit({ staffId: session.staffId, action: "menu.item.availability", entity: "MenuItem", entityId: updated.id, detail: updated.name });
     revalidateAdmin();
     return { success: "Ketersediaan diperbarui" };
+  } catch (error) {
+    return { error: errorMessage(error) };
+  }
+}
+
+export async function saveMenuItemPhotoAction(_p: ActionState, fd: FormData): Promise<ActionState> {
+  const session = await requireStaff(OWNER);
+  try {
+    const itemId = String(fd.get("id") ?? "");
+    const file = fd.get("file");
+    if (!(file instanceof File) || file.size === 0) return { error: "Pilih foto dulu." };
+    await saveMenuItemPhoto({ itemId, file });
+    await logAudit({ staffId: session.staffId, action: "menu.item.photo", entity: "MenuItem", entityId: itemId });
+    revalidateAdmin();
+    return { success: "Foto menu disimpan" };
+  } catch (error) {
+    return { error: errorMessage(error) };
+  }
+}
+
+export async function removeMenuItemPhotoAction(_p: ActionState, fd: FormData): Promise<ActionState> {
+  const session = await requireStaff(OWNER);
+  try {
+    const itemId = String(fd.get("id") ?? "");
+    await removeMenuItemPhoto(itemId);
+    await logAudit({ staffId: session.staffId, action: "menu.item.photo.remove", entity: "MenuItem", entityId: itemId });
+    revalidateAdmin();
+    return { success: "Foto dihapus" };
   } catch (error) {
     return { error: errorMessage(error) };
   }

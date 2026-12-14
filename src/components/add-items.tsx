@@ -129,6 +129,16 @@ export function AddItems({
                 {category.items.map((item) => (
                   <li key={item.id}>
                     <div className="flex items-center justify-between gap-2 px-3 py-2">
+                      {item.imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={item.imageUrl}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="size-10 shrink-0 rounded-md border border-line object-cover"
+                        />
+                      ) : null}
                       <button
                         type="button"
                         onClick={() =>

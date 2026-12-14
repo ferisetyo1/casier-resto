@@ -90,6 +90,7 @@ model MenuItem {
   name        String
   price       Int
   description String?
+  imageUrl    String?
   available   Boolean      @default(true)
   sortOrder   Int          @default(0)
   options     MenuOption[]

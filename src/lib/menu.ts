@@ -12,6 +12,7 @@ export type MenuCategory = {
     name: string;
     price: number;
     description: string | null;
+    imageUrl: string | null;
     available: boolean;
     options: { id: string; name: string; priceDelta: number }[];
   }[];
@@ -38,6 +39,7 @@ export async function getMenu(
           name: true,
           price: true,
           description: true,
+          imageUrl: true,
           available: true,
           options: {
             orderBy: { sortOrder: "asc" },
