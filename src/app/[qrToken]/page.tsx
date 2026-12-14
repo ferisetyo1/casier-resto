@@ -45,7 +45,7 @@ export default async function GuestMenuPage({ params }: PageProps<"/[qrToken]">)
         taxPercent={settings.taxPercent}
         servicePercent={settings.servicePercent}
       />
-      <div className="mx-auto max-w-2xl px-4 lg:max-w-5xl">
+      <div className="mx-auto max-w-2xl px-4 pb-24 lg:max-w-5xl">
         <SiteFooter version={CURRENT_VERSION} />
       </div>
     </div>

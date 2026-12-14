@@ -84,8 +84,8 @@ export function AppShell({
           </div>
         </div>
       </header>
-      <main className={cx("mx-auto w-full flex-1 px-4 py-6", width)}>
-        {children}
+      <main className={cx("mx-auto flex w-full flex-1 flex-col px-4 py-6", width)}>
+        <div className="flex-1">{children}</div>
         <SiteFooter version={version} />
       </main>
     </div>
