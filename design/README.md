@@ -52,6 +52,6 @@ Sumber (Unsplash License, atribusi tidak wajib):
 | `Guest menu · desktop 2 kolom` | daftar 1040 px: dua kolom kartu 492 px, thumbnail 144 px |
 | `Admin · photo slot` | slot unggah di `/admin/menu` |
 | `Admin · Pengaturan · tarif pratinjau` | `/admin/settings` dua kolom: form + kartu pratinjau hitungan |
-| `Rilis · /changelog` | halaman riwayat rilis: kartu per versi, badge `terbaru`, contoh footer versi |
+| `Rilis · /changelog` | halaman riwayat rilis: kartu per versi, badge `terbaru`, butir bahasa produk, baris `Detail teknis untuk tim` yang terlipat, contoh footer versi |
 | `Guest status · …`, `Mock checkout · …`, `Receipt · payment line` | layar bayar online (belum dirilis) |
 | `Poster · Kasir Resto v1.1` | poster 1240×2270 |
