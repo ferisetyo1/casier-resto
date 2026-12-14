@@ -2,6 +2,25 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.1.0] — 2026-12-14
+
+Foto menu: satu foto per item yang diunggah Pemilik, tampil di menu tamu QR dan pemilih menu kasir.
+
+### Ditambahkan
+
+- **Foto menu** (`/admin/menu` → tiap menu): unggah/ganti/hapus satu foto, maksimal 4 MB, JPG/PNG/WebP. Tipe berkas diperiksa dari magic bytes, bukan nama file atau MIME yang dikirim browser.
+- **Penyimpanan**: Vercel Blob publik (`casier-resto-menu`, region `sin1`) lewat OIDC; foto lama dihapus setelah foto baru tersimpan.
+- **Tamu**: kartu menu QR menampilkan foto 4:3 selebar kartu; menu tanpa foto memakai kotak placeholder bergambar alat makan, jadi tinggi kartu tetap seragam.
+- **Kasir**: pemilih "Tambah item" menampilkan thumbnail 40 px di samping nama menu.
+- **Jejak audit**: `menu.item.photo` dan `menu.item.photo.remove`.
+
+### Catatan
+
+- Server Action dinaikkan ke `bodySizeLimit: "5mb"` karena batas bawaan 1 MB lebih kecil dari batas foto 4 MB.
+- `<img>` biasa + kotak rasio tetap (bukan `next/image`): foto gagal muat tidak menggeser layout. Naikkan ke `next/image` kalau bandwidth jadi masalah.
+- Belum ada crop, beberapa foto per item, atau transformasi CDN.
+- Pembayaran online tamu (QRIS/VA mock) belum masuk rilis ini.
+
 ## [1.0.0] — 2026-12-14
 
 Rilis pertama: POS restoran lengkap untuk satu outlet, dipakai dari browser di kasir, dapur, dan ponsel tamu.

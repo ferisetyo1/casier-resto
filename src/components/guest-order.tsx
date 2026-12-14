@@ -144,7 +144,7 @@ export function GuestOrder({
   return (
     <div className="pb-28">
       <header className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur">
-        <div className="mx-auto max-w-2xl px-4 py-3">
+        <div className="mx-auto max-w-2xl px-4 py-3 lg:max-w-5xl">
           <p className="text-xs font-medium uppercase tracking-wide text-muted">Meja {tableCode}</p>
           <h1 className="text-lg font-semibold">Pesan dari meja</h1>
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
@@ -171,7 +171,7 @@ export function GuestOrder({
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl space-y-6 px-4 py-5">
+      <main className="mx-auto max-w-2xl space-y-6 px-4 py-5 lg:max-w-5xl">
         {visible.length === 0 ? (
           <p className="rounded-xl border border-dashed border-line bg-surface p-6 text-center text-sm text-muted">
             Menu tidak ditemukan.
@@ -182,11 +182,11 @@ export function GuestOrder({
               <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
                 {category.name}
               </h2>
-              <ul className="space-y-2">
+              <ul className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0">
                 {category.items.map((item) => (
                   <li
                     key={item.id}
-                    className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(25,23,20,0.04)]"
+                    className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(25,23,20,0.04)] sm:flex"
                   >
                     {item.imageUrl ? (
                       // ponytail: plain <img> keeps a broken blob from breaking layout; next/image when bandwidth matters.
@@ -196,17 +196,17 @@ export function GuestOrder({
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[4/3] w-full object-cover"
+                        className="aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-28 sm:w-36 sm:shrink-0"
                       />
                     ) : (
                       <div
                         aria-hidden
-                        className="flex aspect-[4/3] w-full items-center justify-center bg-paper text-muted/60"
+                        className="flex aspect-[4/3] w-full items-center justify-center bg-paper text-muted/60 sm:aspect-auto sm:h-28 sm:w-36 sm:shrink-0"
                       >
                         <UtensilsGlyph />
                       </div>
                     )}
-                    <div className="p-4">
+                    <div className="min-w-0 flex-1 p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="text-sm font-semibold">{item.name}</p>
@@ -250,7 +250,7 @@ export function GuestOrder({
 
       {count > 0 ? (
         <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface p-3 shadow-[0_-4px_20px_rgba(25,23,20,0.08)]">
-          <div className="mx-auto flex max-w-2xl items-center gap-3">
+          <div className="mx-auto flex max-w-2xl items-center gap-3 lg:max-w-5xl">
             <button
               ref={triggerRef}
               type="button"
@@ -279,7 +279,7 @@ export function GuestOrder({
             tabIndex={-1}
             className="max-h-[85vh] w-full overflow-auto rounded-t-2xl bg-surface p-4 outline-none"
           >
-            <div className="mx-auto max-w-2xl">
+            <div className="mx-auto max-w-2xl lg:max-w-5xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-semibold">Pesanan meja {tableCode}</h2>
                 <button
