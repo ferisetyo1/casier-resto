@@ -10,6 +10,16 @@ export type Release = {
   sections: ReleaseSection[];
 };
 
+/** What the changelog page shows: plain-language highlights plus the technical log. */
+export type ReleaseView = {
+  version: string;
+  date: string;
+  summary: string[];
+  /** Client-facing bullets. Falls back to the technical summary when no product entry exists. */
+  highlights: string[];
+  details: ReleaseSection[];
+};
+
 const HEADING = /^##\s+\[?(\d+\.\d+\.\d+)\]?\s*[—–-]?\s*(\d{4}-\d{2}-\d{2})?/;
 const BULLET = /^\s*[-*]\s+/;
 const CONTINUATION = /^\s{2,}\S/;
@@ -20,7 +30,7 @@ function clean(text: string) {
 }
 
 /**
- * Parses a Keep-a-Changelog file into releases, newest first as written.
+ * Parses a Keep-a-Changelog file into releases, in file order (newest first).
  * Deliberately a subset: release headings, `###` sections, bullets with
  * indented continuations, and the summary paragraph between them.
  */
@@ -82,10 +92,36 @@ export function parseChangelog(markdown: string): Release[] {
   return releases;
 }
 
-/** Read once at build: the changelog page is prerendered, so no runtime file access. */
-const source = readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8");
+/**
+ * Joins the product changelog (plain language) with the technical one by version.
+ * Order follows the technical file, so a release only shows once it is logged there.
+ */
+export function buildReleaseViews(technical: Release[], product: Release[]): ReleaseView[] {
+  const byVersion = new Map(product.map((release) => [release.version, release]));
 
-export const RELEASES: Release[] = parseChangelog(source);
+  return technical.map((release) => {
+    const friendly = byVersion.get(release.version);
+    const technicalBullets = release.sections.flatMap((section) => section.items);
+    const highlights =
+      friendly?.sections.flatMap((section) => section.items) ??
+      (technicalBullets.length > 0 ? technicalBullets : (friendly?.summary ?? release.summary));
+
+    return {
+      version: release.version,
+      date: release.date || friendly?.date || "",
+      summary: friendly?.summary ?? release.summary,
+      highlights,
+      details: release.sections,
+    };
+  });
+}
+
+/** Read once at build: the changelog page is prerendered, so no runtime file access. */
+const read = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
+
+export const TECHNICAL_RELEASES: Release[] = parseChangelog(read("CHANGELOG.md"));
+export const PRODUCT_RELEASES: Release[] = parseChangelog(read("CHANGELOG-PRODUCT.md"));
+export const RELEASES: ReleaseView[] = buildReleaseViews(TECHNICAL_RELEASES, PRODUCT_RELEASES);
 
 /** The one version the app claims to be. Package.json must agree (see test). */
-export const CURRENT_VERSION: string = RELEASES[0]?.version ?? "0.0.0";
+export const CURRENT_VERSION: string = TECHNICAL_RELEASES[0]?.version ?? "0.0.0";

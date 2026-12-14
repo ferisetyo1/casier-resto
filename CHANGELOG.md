@@ -2,6 +2,21 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.3.0] — 2026-12-14
+
+Changelog dipisah dua: teks produk untuk klien di `CHANGELOG-PRODUCT.md`, log teknis tetap di berkas ini.
+
+### Diubah
+
+- **`/changelog`** menampilkan butir bahasa sehari-hari dari `CHANGELOG-PRODUCT.md`; bagian teknis dilipat di `<details>` "Detail teknis untuk tim", jadi klien tidak melihat istilah internal kecuali membukanya.
+- **`src/lib/changelog.ts`**: `parseChangelog` tetap murni, ditambah `buildReleaseViews(technical, product)` yang menggabungkan dua berkas per versi. Rilis tanpa entri produk memakai ringkasan teknis sebagai cadangan.
+- **`CURRENT_VERSION`** sekarang dari `CHANGELOG.md` (log teknis) — berkas yang selalu diperbarui lebih dulu.
+
+### Ditambahkan
+
+- **Uji jargon**: butir `CHANGELOG-PRODUCT.md` ditolak kalau memuat `blob`, `oidc`, `prisma`, `server action`, `endpoint`, `schema`, `migration`, `refactor`, atau `npm`.
+- **Uji gabungan**: versi teratas wajib punya entri produk, dan section teknis tetap terbawa ke tampilan.
+
 ## [1.2.0] — 2026-12-14
 
 Halaman riwayat rilis, dan versi aplikasi tampil di footer setiap halaman.
