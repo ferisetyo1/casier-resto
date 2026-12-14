@@ -4,7 +4,9 @@ import { getSession, homeFor } from "@/lib/session";
 import { listLoginStaff } from "@/lib/staff";
 import { getSettings } from "@/lib/settings";
 import { LoginForm } from "@/components/login-form";
+import { SiteFooter } from "@/components/site-footer";
 import { Card } from "@/components/ui";
+import { CURRENT_VERSION } from "@/lib/changelog";
 
 export const metadata: Metadata = { title: "Masuk" };
 export const instant = false;
@@ -71,6 +73,7 @@ export default async function LoginPage() {
               <LoginForm staff={staff} />
             )}
           </Card>
+          <SiteFooter version={CURRENT_VERSION} />
         </div>
       </section>
     </div>

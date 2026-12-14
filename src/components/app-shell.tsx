@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/actions/auth";
 import { cx } from "@/components/ui";
+import { SiteFooter } from "@/components/site-footer";
 import { roleLabel } from "@/lib/roles";
 import type { Session } from "@/lib/session";
 import type { StaffRole } from "@/generated/prisma/enums";
@@ -24,11 +25,13 @@ function isActive(pathname: string, href: string) {
 export function AppShell({
   session,
   restaurantName,
+  version,
   children,
   wide,
 }: {
   session: Session;
   restaurantName: string;
+  version: string;
   children: React.ReactNode;
   wide?: boolean;
 }) {
@@ -81,7 +84,10 @@ export function AppShell({
           </div>
         </div>
       </header>
-      <main className={cx("mx-auto w-full flex-1 px-4 py-6", width)}>{children}</main>
+      <main className={cx("mx-auto w-full flex-1 px-4 py-6", width)}>
+        {children}
+        <SiteFooter version={version} />
+      </main>
     </div>
   );
 }

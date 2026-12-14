@@ -5,6 +5,8 @@ import { getMenu } from "@/lib/menu";
 import { getSettings } from "@/lib/settings";
 import { GuestOrder } from "@/components/guest-order";
 import { ServiceButtons } from "@/components/service-buttons";
+import { SiteFooter } from "@/components/site-footer";
+import { CURRENT_VERSION } from "@/lib/changelog";
 
 export const instant = false;
 
@@ -43,6 +45,9 @@ export default async function GuestMenuPage({ params }: PageProps<"/[qrToken]">)
         taxPercent={settings.taxPercent}
         servicePercent={settings.servicePercent}
       />
+      <div className="mx-auto max-w-2xl px-4 lg:max-w-5xl">
+        <SiteFooter version={CURRENT_VERSION} />
+      </div>
     </div>
   );
 }
