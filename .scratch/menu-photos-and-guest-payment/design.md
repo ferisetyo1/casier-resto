@@ -179,7 +179,7 @@ Typography, spacing, radius, touch targets: unchanged from `pos-core` design.
 
 Authored in FigCraft for this increment (the ADR 0004 deferral applied to the greenfield release only), exported as `.fig`, and imported into the project's Figma file.
 
-Figma: <https://www.figma.com/design/2DNU0uEjflUvRHbmd17IHH> — *Kasir Resto — Design*
+Figma: <https://www.figma.com/design/J59VbobU6YuZSJy0qYEHGt> — *Kasir Resto — Design*
 Source: `design/kasir-resto-design.figcraft`, `design/kasir-resto-flyer.fig`
 
 Frames: menu card with photo, menu card without photo, admin photo slot, guest pay card (idle / pending / expired), mock checkout (QRIS + VA), receipt payment line.
