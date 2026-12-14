@@ -2,6 +2,22 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.2.0] — 2026-12-14
+
+Halaman riwayat rilis, dan versi aplikasi tampil di footer setiap halaman.
+
+### Ditambahkan
+
+- **`/changelog`**: daftar rilis dari `CHANGELOG.md` (versi, tanggal, ringkasan, bagian, butir), rilis terbaru ditandai `terbaru`. Halaman diprerender saat build — berkas markdown dibaca sekali di module scope, tidak ada akses berkas saat request.
+- **Footer versi**: `Kasir Resto v1.2.0` + tautan `Riwayat rilis` di setiap halaman staf, menu tamu QR, dan layar masuk. Footer menempel di dasar viewport saat isi halaman pendek.
+- **`src/lib/changelog.ts`**: parser subset Keep a Changelog (judul rilis, bagian `###`, butir, lanjutan baris menjorok). `CURRENT_VERSION` diambil dari rilis teratas, jadi satu sumber kebenaran.
+- **Uji** `src/lib/changelog.test.ts`: bentuk keluaran parser, isi `CHANGELOG.md` asli, dan kesamaan `CURRENT_VERSION` dengan `package.json`.
+
+### Catatan
+
+- Tidak ada dependency baru: markdown tidak dirender sebagai HTML mentah, hanya butir dan `code` sebaris.
+- Versi di footer berasal dari `CHANGELOG.md`, bukan `package.json`; uji memastikan keduanya sama supaya tidak pernah berbeda lagi.
+
 ## [1.1.0] — 2026-12-14
 
 Foto menu: satu foto per item yang diunggah Pemilik, tampil di menu tamu QR dan pemilih menu kasir.
