@@ -52,6 +52,24 @@ export default async function AdminMenuPage() {
             </select>
             <SubmitButton size="sm">Tambah</SubmitButton>
           </ActionForm>
+          {menu.length > 0 ? (
+            <div className="mt-4 border-t border-line pt-3">
+              <p className="eyebrow">Kategori aktif</p>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {menu.map((category) => (
+                  <li
+                    key={category.id}
+                    className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs text-ink"
+                  >
+                    {category.name}
+                    <span className="ml-1.5 text-muted">
+                      {category.station === "BAR" ? "Bar" : "Dapur"} · {category.items.length}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </Card>
 
         <Card className="p-4">
