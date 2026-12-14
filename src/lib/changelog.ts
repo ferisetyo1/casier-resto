@@ -117,10 +117,12 @@ export function buildReleaseViews(technical: Release[], product: Release[]): Rel
 }
 
 /** Read once at build: the changelog page is prerendered, so no runtime file access. */
-const read = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
-
-export const TECHNICAL_RELEASES: Release[] = parseChangelog(read("CHANGELOG.md"));
-export const PRODUCT_RELEASES: Release[] = parseChangelog(read("CHANGELOG-PRODUCT.md"));
+export const TECHNICAL_RELEASES: Release[] = parseChangelog(
+  readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8"),
+);
+export const PRODUCT_RELEASES: Release[] = parseChangelog(
+  readFileSync(join(process.cwd(), "CHANGELOG-PRODUCT.md"), "utf8"),
+);
 export const RELEASES: ReleaseView[] = buildReleaseViews(TECHNICAL_RELEASES, PRODUCT_RELEASES);
 
 /** The one version the app claims to be. Package.json must agree (see test). */
