@@ -196,12 +196,12 @@ export function GuestOrder({
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-28 sm:w-36 sm:shrink-0"
+                        className="aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-auto sm:w-36 sm:shrink-0 sm:self-stretch"
                       />
                     ) : (
                       <div
                         aria-hidden
-                        className="flex aspect-[4/3] w-full items-center justify-center bg-paper text-muted/60 sm:aspect-auto sm:h-28 sm:w-36 sm:shrink-0"
+                        className="flex aspect-[4/3] w-full items-center justify-center bg-paper text-muted/60 sm:aspect-auto sm:h-auto sm:w-36 sm:shrink-0 sm:self-stretch"
                       >
                         <UtensilsGlyph />
                       </div>
