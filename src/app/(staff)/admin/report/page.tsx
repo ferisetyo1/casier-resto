@@ -14,7 +14,7 @@ export default async function AdminReportPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Laporan harian</h1>
+        <h1 className="display text-2xl text-ink">Laporan harian</h1>
         <p className="text-sm text-muted">{report.dayKey} · Asia/Jakarta</p>
       </div>
 

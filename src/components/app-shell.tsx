@@ -34,20 +34,20 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const items = NAV.filter((item) => item.roles.includes(session.role));
-  const width = wide ? "max-w-7xl" : "max-w-5xl";
+  const width = wide ? "max-w-7xl" : "max-w-6xl";
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="no-print sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
-        <div className={cx("mx-auto flex w-full items-center gap-3 px-4 py-2.5", width)}>
-          <Link href="/" className="flex items-center gap-2">
+      <header className="no-print sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur">
+        <div className={cx("mx-auto flex w-full items-center gap-4 px-4 py-3", width)}>
+          <Link href="/" className="flex items-center gap-2.5">
             <span
               aria-hidden
-              className="grid size-8 place-items-center rounded-lg bg-brand text-sm font-bold text-white"
+              className="grid size-9 place-items-center rounded-xl bg-brand text-[13px] font-bold tracking-tight text-white shadow-[0_1px_2px_rgba(26,23,19,0.2)]"
             >
               KR
             </span>
-            <span className="hidden text-sm font-semibold sm:block">{restaurantName}</span>
+            <span className="display hidden text-[17px] leading-none sm:block">{restaurantName}</span>
           </Link>
           <nav aria-label="Navigasi utama" className="-mx-1 flex flex-1 gap-1 overflow-x-auto px-1">
             {items.map((item) => {
@@ -58,8 +58,10 @@ export function AppShell({
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cx(
-                    "shrink-0 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    active ? "bg-ink text-white" : "text-muted hover:bg-paper hover:text-ink",
+                    "shrink-0 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-ink text-white shadow-[0_1px_2px_rgba(26,23,19,0.2)]"
+                      : "text-muted hover:bg-paper hover:text-ink",
                   )}
                 >
                   {item.label}
@@ -72,14 +74,14 @@ export function AppShell({
               {session.name} · {roleLabel(session.role)}
             </span>
             <form action={logout}>
-              <button className="rounded-lg px-3 py-2 text-xs font-medium text-muted hover:bg-paper hover:text-ink">
+              <button className="rounded-full px-3 py-2 text-xs font-medium text-muted hover:bg-paper hover:text-ink">
                 Keluar
               </button>
             </form>
           </div>
         </div>
       </header>
-      <main className={cx("mx-auto w-full flex-1 px-4 py-5", width)}>{children}</main>
+      <main className={cx("mx-auto w-full flex-1 px-4 py-6", width)}>{children}</main>
     </div>
   );
 }

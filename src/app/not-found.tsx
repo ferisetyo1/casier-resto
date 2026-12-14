@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-3 px-6 text-center">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">Kasir Resto</p>
-      <h1 className="text-xl font-semibold">Halaman tidak ditemukan</h1>
+      <h1 className="display text-2xl text-ink">Halaman tidak ditemukan</h1>
       <p className="text-sm text-muted">Tautan ini sudah tidak berlaku atau salah ketik.</p>
       <Link
         href="/"

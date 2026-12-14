@@ -145,9 +145,7 @@ export function GuestOrder({
     <div className="pb-28">
       <header className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto max-w-2xl px-4 py-3 lg:max-w-5xl">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Meja {tableCode}</p>
-          <h1 className="text-lg font-semibold">Pesan dari meja</h1>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          <div className="flex gap-2 overflow-x-auto pb-1">
             <Chip active={activeCategory === "all"} onClick={() => setActiveCategory("all")}>
               Semua
             </Chip>
@@ -166,27 +164,28 @@ export function GuestOrder({
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Cari menu…"
             aria-label="Cari menu"
-            className="mt-3 h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm"
+            className="mt-2 h-11 w-full rounded-2xl border border-line bg-surface px-3.5 text-sm shadow-[0_1px_2px_rgba(26,23,19,0.03)] placeholder:text-muted/70"
           />
         </div>
       </header>
 
       <main className="mx-auto max-w-2xl space-y-6 px-4 py-5 lg:max-w-5xl">
         {visible.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-line bg-surface p-6 text-center text-sm text-muted">
+          <p className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center text-sm text-muted">
             Menu tidak ditemukan.
           </p>
         ) : (
           visible.map((category) => (
             <section key={category.id}>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+              <h2 className="eyebrow mb-2 flex items-center gap-3">
                 {category.name}
+                <span aria-hidden className="h-px flex-1 bg-line" />
               </h2>
               <ul className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-2 lg:space-y-0">
                 {category.items.map((item) => (
                   <li
                     key={item.id}
-                    className="flex overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(25,23,20,0.04)]"
+                    className="flex overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgba(26,23,19,0.04),0_12px_24px_-24px_rgba(26,23,19,0.5)]"
                   >
                     {item.imageUrl ? (
                       // ponytail: plain <img> keeps a broken blob from breaking layout; next/image when bandwidth matters.
@@ -206,38 +205,38 @@ export function GuestOrder({
                         <UtensilsGlyph />
                       </div>
                     )}
-                    <div className="min-w-0 flex-1 p-3 sm:p-4">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <p className="text-sm font-semibold">{item.name}</p>
-                          {item.description ? (
-                            <p className="mt-0.5 text-xs text-muted">{item.description}</p>
-                          ) : null}
-                          <p className="money mt-1 text-sm text-ink">{formatIDR(item.price)}</p>
-                        </div>
+                    <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 p-3 sm:p-4">
+                      <div>
+                        <p className="text-sm font-semibold text-ink">{item.name}</p>
+                        {item.description ? (
+                          <p className="mt-0.5 line-clamp-2 text-xs text-muted">{item.description}</p>
+                        ) : null}
                       </div>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {item.options.length > 0 ? (
-                          item.options.map((option) => (
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="money text-[15px] font-semibold text-ink">{formatIDR(item.price)}</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.options.length > 0 ? (
+                            item.options.map((option) => (
+                              <button
+                                key={option.id}
+                                type="button"
+                                onClick={() => add(item, option)}
+                                className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand-strong"
+                              >
+                                {option.name}
+                                {option.priceDelta ? ` +${formatIDR(option.priceDelta)}` : ""}
+                              </button>
+                            ))
+                          ) : (
                             <button
-                              key={option.id}
                               type="button"
-                              onClick={() => add(item, option)}
-                              className="rounded-full border border-line px-3 py-1.5 text-xs font-medium hover:border-brand hover:text-brand"
+                              onClick={() => add(item)}
+                              className="rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand-strong"
                             >
-                              {option.name}
-                              {option.priceDelta ? ` +${formatIDR(option.priceDelta)}` : ""}
+                              Tambah
                             </button>
-                          ))
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => add(item)}
-                            className="rounded-full border border-line px-3 py-1.5 text-xs font-medium hover:border-brand hover:text-brand"
-                          >
-                            Tambah
-                          </button>
-                        )}
+                          )}
+                        </div>
                       </div>
                     </div>
                   </li>
@@ -249,13 +248,13 @@ export function GuestOrder({
       </main>
 
       {count > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface p-3 shadow-[0_-4px_20px_rgba(25,23,20,0.08)]">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 p-3 shadow-[0_-8px_28px_-16px_rgba(26,23,19,0.35)] backdrop-blur">
           <div className="mx-auto flex max-w-2xl items-center gap-3 lg:max-w-5xl">
             <button
               ref={triggerRef}
               type="button"
               onClick={() => setSheetOpen((open) => !open)}
-              className="flex-1 rounded-lg border border-line px-4 py-3 text-left"
+              className="flex-1 rounded-xl border border-line px-4 py-2.5 text-left transition-colors hover:bg-paper"
               aria-expanded={sheetOpen}
             >
               <span className="block text-xs text-muted">{count} item</span>
@@ -264,7 +263,7 @@ export function GuestOrder({
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className="h-12 rounded-lg bg-brand px-5 text-sm font-medium text-white hover:bg-brand-strong"
+              className="h-12 rounded-xl bg-brand px-5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(26,23,19,0.2)] transition-colors hover:bg-brand-strong"
             >
               Lihat pesanan
             </button>
@@ -418,8 +417,10 @@ function Chip({
       onClick={onClick}
       aria-pressed={active}
       className={cx(
-        "shrink-0 rounded-full px-3 py-1.5 text-xs font-medium",
-        active ? "bg-ink text-white" : "border border-line bg-surface text-ink",
+        "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+        active
+          ? "bg-ink text-white shadow-[0_1px_2px_rgba(26,23,19,0.2)]"
+          : "border border-line bg-surface text-ink hover:border-ink/25",
       )}
     >
       {children}

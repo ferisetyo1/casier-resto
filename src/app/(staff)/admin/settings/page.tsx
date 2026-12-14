@@ -13,7 +13,7 @@ export default async function AdminSettingsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold">Pengaturan</h1>
+        <h1 className="display text-2xl text-ink">Pengaturan</h1>
         <p className="text-sm text-muted">
           Service dan PPN disalin ke pesanan saat dibuat, jadi mengubahnya tidak mengubah struk lama.
         </p>

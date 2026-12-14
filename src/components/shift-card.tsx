@@ -17,7 +17,7 @@ export function ShiftCard({
 
   if (!open) {
     return (
-      <ActionForm action={openShiftAction} className="rounded-xl border border-line bg-surface p-4">
+      <ActionForm action={openShiftAction} className="rounded-2xl border border-line bg-surface p-4">
         <p className="text-sm font-medium">Shift belum dibuka</p>
         <p className="mt-1 text-xs text-muted">
           Isi modal awal kas supaya selisih akhir shift bisa dihitung.
@@ -39,7 +39,7 @@ export function ShiftCard({
   }
 
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium">Shift terbuka</p>

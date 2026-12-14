@@ -18,6 +18,10 @@ export default async function LoginPage() {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_460px]">
       <section className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-white lg:flex">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-brand/25 blur-3xl"
+        />
         <div className="flex items-center gap-3">
           <span aria-hidden className="grid size-10 place-items-center rounded-xl bg-brand text-base font-bold">
             KR
@@ -25,7 +29,7 @@ export default async function LoginPage() {
           <span className="text-base font-semibold">{settings.restaurantName}</span>
         </div>
         <div className="max-w-md">
-          <h1 className="text-4xl font-semibold leading-tight">
+          <h1 className="display text-4xl leading-[1.1] text-white">
             Satu alur dari meja ke dapur ke struk.
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-white/70">
@@ -53,7 +57,7 @@ export default async function LoginPage() {
               KR
             </span>
           </div>
-          <h2 className="text-2xl font-semibold">Masuk sebagai staf</h2>
+          <h2 className="display text-[26px] text-ink">Masuk sebagai staf</h2>
           <p className="mb-6 mt-1 text-sm text-muted">
             Pilih nama, lalu masukkan PIN. Sesi berlaku 12 jam.
           </p>

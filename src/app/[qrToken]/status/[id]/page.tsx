@@ -56,7 +56,7 @@ export default async function GuestStatusPage({
         </ol>
       )}
 
-      <ul className="mt-5 divide-y divide-line rounded-xl border border-line bg-surface">
+      <ul className="mt-5 divide-y divide-line rounded-2xl border border-line bg-surface">
         {order.items.map((item, index) => (
           <li key={`${item.nameSnapshot}-${index}`} className="flex items-start justify-between gap-3 px-4 py-3">
             <div>

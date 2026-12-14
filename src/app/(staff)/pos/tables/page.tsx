@@ -23,7 +23,7 @@ export default async function TablesPage() {
     <div className="space-y-4">
       <AutoRefresh />
       <div>
-        <h1 className="text-xl font-semibold">Peta meja</h1>
+        <h1 className="display text-2xl text-ink">Peta meja</h1>
         <p className="text-sm text-muted">
           Status meja, pesanan aktif, dan permintaan tamu. Diperbarui tiap 5 detik.
         </p>

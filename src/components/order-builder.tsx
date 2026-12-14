@@ -111,7 +111,7 @@ export function OrderBuilder({
 
       <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
         <div className="space-y-5">
-          <div className="rounded-xl border border-line bg-surface p-4">
+          <div className="rounded-2xl border border-line bg-surface p-4">
             <div className="flex flex-wrap items-center gap-2">
               {TYPES.map((option) => (
                 <button
@@ -174,7 +174,7 @@ export function OrderBuilder({
             ) : null}
           </div>
 
-          <div className="rounded-xl border border-line bg-surface">
+          <div className="rounded-2xl border border-line bg-surface">
             <div className="border-b border-line p-3">
               <input
                 value={search}
@@ -248,7 +248,7 @@ export function OrderBuilder({
         </div>
 
         <aside className="lg:sticky lg:top-4 lg:self-start">
-          <div className="rounded-xl border border-line bg-surface">
+          <div className="rounded-2xl border border-line bg-surface">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <h2 className="text-sm font-semibold">Pesanan baru</h2>
               <span className="text-xs text-muted">{lines.length} item</span>

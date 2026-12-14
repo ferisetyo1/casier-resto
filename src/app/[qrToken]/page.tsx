@@ -20,10 +20,16 @@ export default async function GuestMenuPage({ params }: PageProps<"/[qrToken]">)
   return (
     <div>
       <div className="no-print border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+        <div className="mx-auto flex max-w-2xl flex-wrap items-end justify-between gap-3 px-4 py-4 lg:max-w-5xl">
           <div>
-            <p className="text-sm font-semibold">{settings.restaurantName}</p>
-            <p className="text-xs text-muted">Meja {table.code}</p>
+            <p className="eyebrow">Pesan dari meja</p>
+            <h1 className="display mt-1 text-[26px] leading-tight text-ink">{settings.restaurantName}</h1>
+            <p className="mt-1 flex items-center gap-2 text-sm text-muted">
+              <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-strong">
+                Meja {table.code}
+              </span>
+              <span>Pilih hidangan, pesanan langsung masuk dapur.</span>
+            </p>
           </div>
           <div className="w-full max-w-xs">
             <ServiceButtons qrToken={qrToken} />

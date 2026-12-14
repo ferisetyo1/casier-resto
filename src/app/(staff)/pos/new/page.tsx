@@ -17,7 +17,7 @@ export default async function NewOrderPage({ searchParams }: PageProps<"/pos/new
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Pesanan baru</h1>
+          <h1 className="display text-2xl text-ink">Pesanan baru</h1>
           <p className="text-sm text-muted">Pilih tipe pesanan, lalu ketuk menu.</p>
         </div>
         <Link href="/pos" className="text-sm font-medium text-muted hover:text-ink">

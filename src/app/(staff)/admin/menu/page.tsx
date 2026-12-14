@@ -25,7 +25,7 @@ export default async function AdminMenuPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Menu & harga</h1>
+        <h1 className="display text-2xl text-ink">Menu & harga</h1>
         <p className="text-sm text-muted">
           Kategori menentukan stasiun cetak. Opsi menambahkan harga per pilihan (mis. Telur +5.000).
         </p>

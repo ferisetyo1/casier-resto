@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f4f0;
+  --color-paper: #f7f4ee;
   --color-surface: #ffffff;
-  --color-ink: #191714;
-  --color-muted: #6b6560;
-  --color-line: #e4ded3;
+  --color-ink: #1a1713;
+  --color-muted: #6c655d;
+  --color-line: #e6dfd3;
   --color-brand: #b3401c;
-  --color-brand-strong: #91330f;
+  --color-brand-strong: #8f3210;
   --color-brand-soft: #fbe9e1;
-  --color-ok: #0f6b45;
-  --color-ok-soft: #e3f3ea;
+  --color-ok: #14684a;
+  --color-ok-soft: #e4f2ea;
   --color-warn: #8a5a00;
   --color-warn-soft: #fdf0d5;
   --color-danger: #b3261e;
   --color-danger-soft: #fbe6e4;
-  --color-neutral-soft: #efece6;
+  --color-neutral-soft: #efeae1;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 @layer base {
@@ -45,6 +46,23 @@
 @utility money {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
+}
+
+/* Display face for page titles and the restaurant name. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+}
+
+/* Micro label: section headers, stat captions. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 @media print {

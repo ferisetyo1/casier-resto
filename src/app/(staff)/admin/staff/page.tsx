@@ -14,7 +14,7 @@ export default async function AdminStaffPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold">Staf & PIN</h1>
+        <h1 className="display text-2xl text-ink">Staf & PIN</h1>
         <p className="text-sm text-muted">
           PIN 4–6 digit. Menonaktifkan staf langsung memutus aksesnya di semua perangkat.
         </p>

@@ -22,7 +22,7 @@ export default async function AdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Kelola</h1>
+        <h1 className="display text-2xl text-ink">Kelola</h1>
         <p className="text-sm text-muted">Ringkasan hari ini, {report.dayKey} (Asia/Jakarta).</p>
       </div>
 
@@ -41,7 +41,7 @@ export default async function AdminPage() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="block rounded-xl border border-line bg-surface p-4 hover:border-brand/40"
+                  className="block rounded-2xl border border-line bg-surface p-4 hover:border-brand/40"
                 >
                   <p className="text-sm font-semibold">{link.label}</p>
                   <p className="mt-0.5 text-xs text-muted">{link.body}</p>

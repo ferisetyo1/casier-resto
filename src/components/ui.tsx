@@ -8,9 +8,9 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
 
 const BUTTON_VARIANTS = {
   primary:
-    "bg-brand text-white shadow-sm hover:bg-brand-strong disabled:bg-brand/50",
+    "bg-brand text-white shadow-[0_1px_2px_rgba(26,23,19,0.18)] hover:bg-brand-strong disabled:bg-brand/50",
   secondary:
-    "bg-surface text-ink border border-line hover:border-ink/30 hover:bg-neutral-soft/60 disabled:text-muted",
+    "bg-surface text-ink border border-line hover:border-ink/25 hover:bg-paper disabled:text-muted",
   ghost: "text-ink hover:bg-neutral-soft disabled:text-muted",
   danger: "bg-danger text-white hover:bg-danger/90 disabled:bg-danger/50",
 } as const;
@@ -35,7 +35,7 @@ export function Button({
   return (
     <button
       className={cx(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors",
         "disabled:cursor-not-allowed",
         BUTTON_VARIANTS[variant],
         BUTTON_SIZES[size],
@@ -51,11 +51,34 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cx(
-        "rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(25,23,20,0.05)]",
+        "rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgba(26,23,19,0.04),0_12px_28px_-26px_rgba(26,23,19,0.6)]",
         className,
       )}
       {...props}
     />
+  );
+}
+
+/** Page heading: serif display line with an optional caption and action. */
+export function PageTitle({
+  title,
+  caption,
+  action,
+  className,
+}: {
+  title: string;
+  caption?: string;
+  action?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cx("mb-5 flex flex-wrap items-end justify-between gap-3", className)}>
+      <div>
+        <h1 className="display text-2xl text-ink sm:text-[28px]">{title}</h1>
+        {caption ? <p className="mt-1 text-sm text-muted">{caption}</p> : null}
+      </div>
+      {action}
+    </div>
   );
 }
 
@@ -147,8 +170,8 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-dashed border-line bg-surface/60 px-6 py-12 text-center">
-      <p className="text-sm font-semibold text-ink">{title}</p>
+    <div className="rounded-2xl border border-dashed border-line bg-surface/60 px-6 py-12 text-center">
+      <p className="display text-lg text-ink">{title}</p>
       <p className="mx-auto mt-1 max-w-sm text-sm text-muted">{body}</p>
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
     </div>
@@ -166,9 +189,11 @@ export function Stat({
 }) {
   return (
     <Card className="p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
-      <p className="money mt-2 text-2xl font-semibold text-ink">{value}</p>
-      {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
+      <p className="eyebrow">{label}</p>
+      <p className="money mt-2 text-[26px] leading-tight font-semibold tracking-tight text-ink">
+        {value}
+      </p>
+      {hint ? <p className="mt-1.5 text-xs text-muted">{hint}</p> : null}
     </Card>
   );
 }
@@ -184,10 +209,10 @@ export function SectionTitle({
 }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
-      <h2 className="flex items-baseline gap-2 text-sm font-semibold uppercase tracking-wide text-muted">
+      <h2 className="flex items-baseline gap-2 text-[13px] font-semibold tracking-[0.08em] text-ink/70 uppercase">
         {title}
         {typeof count === "number" ? (
-          <span className="rounded-full bg-neutral-soft px-2 py-0.5 text-xs font-medium text-ink">
+          <span className="rounded-full bg-neutral-soft px-2 py-0.5 text-xs font-medium tracking-normal text-ink normal-case">
             {count}
           </span>
         ) : null}

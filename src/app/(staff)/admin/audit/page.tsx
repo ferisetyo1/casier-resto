@@ -37,7 +37,7 @@ export default async function AdminAuditPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold">Audit</h1>
+        <h1 className="display text-2xl text-ink">Audit</h1>
         <p className="text-sm text-muted">100 aktivitas terakhir. Baris audit tidak bisa diubah.</p>
       </div>
 

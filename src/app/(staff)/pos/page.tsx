@@ -25,7 +25,7 @@ export default async function PosPage() {
       <AutoRefresh />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Kasir</h1>
+          <h1 className="display text-2xl text-ink">Kasir</h1>
           <p className="text-sm text-muted">
             {board.open.length + board.active.length + board.ready.length} pesanan aktif hari ini.
           </p>
@@ -118,7 +118,7 @@ function OrderSection({
             <li key={order.id}>
               <Link
                 href={`/pos/order/${order.id}`}
-                className="block rounded-xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(25,23,20,0.05)] transition-colors hover:border-brand/40"
+                className="block rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(26,23,19,0.04),0_12px_28px_-26px_rgba(26,23,19,0.6)] transition-colors hover:border-brand/40"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>

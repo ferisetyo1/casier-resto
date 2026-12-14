@@ -101,7 +101,7 @@ export function AddItems({
   }
 
   return (
-    <form action={formAction} className="rounded-xl border border-line bg-paper p-3">
+    <form action={formAction} className="rounded-2xl border border-line bg-paper p-3">
       <input type="hidden" name="orderId" value={orderId} />
       <input type="hidden" name="items" value={JSON.stringify(payload)} />
       <div className="flex items-center justify-between gap-2">
