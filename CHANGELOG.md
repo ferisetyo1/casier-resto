@@ -13,6 +13,7 @@ Foto menu: satu foto per item yang diunggah Pemilik, tampil di menu tamu QR dan 
 - **Tamu**: kartu menu QR jadi baris ringkas — thumbnail foto di kiri (96 px di ponsel, 144 px di layar lebar), nama, deskripsi, harga, tombol `Tambah`. Di ≥ 1024 px daftar jadi dua kolom, jadi sembilan menu muat tanpa scroll panjang.
 - **Kasir**: pemilih "Tambah item" menampilkan thumbnail 40 px di samping nama menu.
 - **Jejak audit**: `menu.item.photo` dan `menu.item.photo.remove`.
+- **Tampilan**: judul halaman pakai Fraunces (serif), kartu `rounded-2xl` dengan satu bayangan lembut, nav berbentuk pill, warna kertas hangat `#f7f4ee`. `/admin/settings` jadi dua kolom dengan kartu **Pratinjau hitungan** (contoh Rp 100.000 → subtotal, service, PPN, total). `/admin/menu` menampilkan chip **Kategori aktif** di bawah form kategori.
 
 ### Catatan
 

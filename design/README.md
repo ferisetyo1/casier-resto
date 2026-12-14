@@ -48,5 +48,6 @@ Sumber (Unsplash License, atribusi tidak wajib):
 | `Guest menu card · no photo` | bentuk sama, thumbnail diganti placeholder |
 | `Guest menu · desktop 2 kolom` | daftar 1040 px: dua kolom kartu 492 px, thumbnail 144 px |
 | `Admin · photo slot` | slot unggah di `/admin/menu` |
+| `Admin · Pengaturan · tarif pratinjau` | `/admin/settings` dua kolom: form + kartu pratinjau hitungan |
 | `Guest status · …`, `Mock checkout · …`, `Receipt · payment line` | layar bayar online (belum dirilis) |
 | `Poster · Kasir Resto v1.1` | poster 1240×2270 |
